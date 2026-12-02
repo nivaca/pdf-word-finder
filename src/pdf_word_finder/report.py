@@ -1,6 +1,6 @@
 """El informe de la búsqueda y su exportación a TXT y CSV.
 
-Lo componen aquí tanto el programa de línea de órdenes como la interfaz
+Lo componen aquí tanto el programa de línea de comandos como la interfaz
 gráfica, de modo que no hay dos versiones del informe que puedan divergir.
 """
 
@@ -83,7 +83,7 @@ def build_report(result: Result, *, show_logical: bool = False,
     renglón, que es donde caben los fragmentos de contexto.
 
     Las notas (falta de rótulos, páginas sin texto, términos sin
-    apariciones) van aparte: el programa de línea de órdenes las manda al
+    apariciones) van aparte: el programa de línea de comandos las manda al
     canal de error, y la interfaz las muestra encima del informe.
     """
     notes: list[str] = []

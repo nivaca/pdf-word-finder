@@ -13,7 +13,7 @@ El paquete se divide así:
     patterns     de un término a una expresión regular compilada
     search       la búsqueda: términos × páginas -> apariciones
     report       el informe (lista o detallado) y la exportación TXT y CSV
-    cli          el programa de línea de órdenes
+    cli          el programa de línea de comandos
     gui          la interfaz gráfica (tkinter)
 """
 

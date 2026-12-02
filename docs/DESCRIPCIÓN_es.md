@@ -8,17 +8,17 @@ Nicolas Vaughan lo escribió en agosto de 2026 para ese trabajo, los índices on
 
 ## Diseño
 
-Desde la versión 1.6 el programa es el paquete `src/pdf_word_finder/`, con un módulo por tarea. `extraction` abre el PDF y devuelve, para cada página, su texto y su rótulo, y si los rótulos son reales; `text` normaliza el texto y da la clave del orden alfabético; `patterns` convierte cada término en una expresión regular compilada; `search` busca todos los términos en todas las páginas; `report` compone el informe (de lista o detallado) y escribe los archivos TXT y CSV. Sobre esa base hay dos interfaces, `cli` (la línea de órdenes) y `gui` (la ventana), que llaman a las mismas funciones y por eso no pueden encontrar cosas distintas ni dar informes distintos.
+Desde la versión 1.6 el programa es el paquete `src/pdf_word_finder/`, con un módulo por tarea. `extraction` abre el PDF y devuelve, para cada página, su texto y su rótulo, y si los rótulos son reales; `text` normaliza el texto y da la clave del orden alfabético; `patterns` convierte cada término en una expresión regular compilada; `search` busca todos los términos en todas las páginas; `report` compone el informe (de lista o detallado) y escribe los archivos TXT y CSV. Sobre esa base hay dos interfaces, `cli` (la línea de comandos) y `gui` (la ventana), que llaman a las mismas funciones y por eso no pueden encontrar cosas distintas ni dar informes distintos.
 
 Los datos son pocos y van en registros sencillos: `Document` (textos, rótulos y si hay árbol `/PageLabels`), `Options` (las opciones de búsqueda, inmutable), `Hit` (página secuencial, rótulo, número de apariciones y fragmentos de contexto) y `Result`, que reúne las apariciones de cada término y cuenta las páginas sin texto.
 
-Una decisión de fondo es que las funciones del paquete no terminan el programa: cuando un PDF no se puede abrir o una expresión está mal formada lanzan `PdfError` o `PatternError`. La línea de órdenes las convierte en un mensaje y un código de salida; la ventana, en un cuadro de diálogo. Hasta la 1.5 llamaban a `sys.exit()`, y la ventana tenía que atrapar esa salida para no cerrarse.
+Una decisión de fondo es que las funciones del paquete no terminan el programa: cuando un PDF no se puede abrir o una expresión está mal formada lanzan `PdfError` o `PatternError`. La línea de comandos las convierte en un mensaje y un código de salida; la ventana, en un cuadro de diálogo. Hasta la 1.5 llamaban a `sys.exit()`, y la ventana tenía que atrapar esa salida para no cerrarse.
 
 Alrededor del paquete, `packaging/` guarda la receta de PyInstaller y dos archivos mínimos que arrancan los ejecutables; `scripts/`, el guion que construye los paquetes y el que cambia la versión; `windows/`, el lanzador y el acceso directo para Windows; `tests/`, las pruebas, y `docs/`, estas descripciones y la lista del software libre usado.
 
 ## Implementación
 
-Está escrito en Python 3.14 o posterior: unos 2400 renglones en 25 archivos de código, de los cuales 1185 son el paquete y 382 las pruebas. Lee el PDF con pypdf (y cryptography, para los archivos cifrados); si está instalado PyMuPDF, extrae el texto con él, porque respeta mejor el orden de lectura en páginas a dos columnas o con notas. La ventana usa Tkinter y la línea de órdenes, argparse. Las órdenes `pdf-word-finder` y `pdf-word-finder-gui` las declara `pyproject.toml`.
+Está escrito en Python 3.14 o posterior: unos 2400 renglones en 25 archivos de código, de los cuales 1185 son el paquete y 382 las pruebas. Lee el PDF con pypdf (y cryptography, para los archivos cifrados); si está instalado PyMuPDF, extrae el texto con él, porque respeta mejor el orden de lectura en páginas a dos columnas o con notas. La ventana usa Tkinter y la línea de comandos, argparse. Las órdenes `pdf-word-finder` y `pdf-word-finder-gui` las declara `pyproject.toml`.
 
 ### Los rótulos de página
 
@@ -42,7 +42,7 @@ PyInstaller construye una carpeta con los dos programas y, al lado, el intérpre
 
 ## Validación
 
-Hay 43 pruebas automáticas, con pytest, que corren en Python 3.14, la versión mínima, y en 3.15. Generan sus propios PDF pequeños, con y sin árbol `/PageLabels`, de modo que el repositorio no guarda ninguno. Cubren la normalización y el orden alfabético, los patrones (palabras completas, frases, expresiones regulares, tildes), la extracción de rótulos y los errores de un archivo ausente o dañado, la búsqueda, los dos informes, la exportación a TXT y CSV, la línea de órdenes con sus errores y su ayuda en español, y la búsqueda de la ventana.
+Hay 43 pruebas automáticas, con pytest, que corren en Python 3.14, la versión mínima, y en 3.15. Generan sus propios PDF pequeños, con y sin árbol `/PageLabels`, de modo que el repositorio no guarda ninguno. Cubren la normalización y el orden alfabético, los patrones (palabras completas, frases, expresiones regulares, tildes), la extracción de rótulos y los errores de un archivo ausente o dañado, la búsqueda, los dos informes, la exportación a TXT y CSV, la línea de comandos con sus errores y su ayuda en español, y la búsqueda de la ventana.
 
 Antes de la reorganización de la 1.6 se guardó la salida del programa anterior en 18 casos (opciones, formatos, exportaciones y errores) y se comparó con la del nuevo: solo difiere el ejemplo de la ayuda. La ventana se probó con un guion que hace una búsqueda, guarda las dos exportaciones, abre el cuadro «Acerca de…» y da una expresión mal formada. El paquete para Linux se construyó y se ejecutó. Con un Python 3.13 el programa da un mensaje claro en vez de un error. Los lanzadores de Windows no se probaron en Windows para esta versión.
 
@@ -62,6 +62,6 @@ Fue desarrollado en Fedora Linux con KDE Plasma, con Python 3.15 para el trabajo
 
 Se instala desde la carpeta del proyecto con `pip install .` (o `pipx install .`, `uv tool install .`), que deja las órdenes `pdf-word-finder` y `pdf-word-finder-gui`. Sin instalarlo, basta tener pypdf y ejecutar `python -m pdf_word_finder` o `python -m pdf_word_finder.gui` desde la carpeta `src/`. En Windows, `windows\pdf-word-finder.bat` hace todo eso con un doble clic, y `windows\crear-acceso-directo.bat` pone el programa en el menú de inicio. Los paquetes de PyInstaller se descomprimen y se ejecutan tal cual.
 
-El programa no guarda ajustes: todo se indica en cada búsqueda, con las opciones de la línea de órdenes o con las casillas de la ventana. El número de versión está en un solo lugar, `src/pdf_word_finder/__init__.py`.
+El programa no guarda ajustes: todo se indica en cada búsqueda, con las opciones de la línea de comandos o con las casillas de la ventana. El número de versión está en un solo lugar, `src/pdf_word_finder/__init__.py`.
 
 Contacto: nicolasvaughan@proton.me

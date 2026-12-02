@@ -4,7 +4,7 @@ La interfaz gráfica de pdf-word-finder (tkinter).
 © Nicolás Vaughan 2026. Distribuido bajo la licencia GNU GPL, versión 3 o
 posterior (véase LICENSE).
 
-No duplica nada del programa de línea de órdenes: la búsqueda, el informe y
+No duplica nada del programa de línea de comandos: la búsqueda, el informe y
 la exportación son las mismas funciones del paquete, de modo que cualquier
 corrección hecha allí se refleja aquí sin tocar este archivo.
 
@@ -69,7 +69,7 @@ def run_search(path: str, terms: list[str], opts: Options) -> Result:
 
 def compose_report(result: Result, show_logical: bool, detailed: bool,
                    alphabetical: bool) -> str:
-    """El mismo texto que imprime el programa de línea de órdenes. Lo único
+    """El mismo texto que imprime el programa de línea de comandos. Lo único
     que cambia es que aquí las notas se muestran encima del informe,
     mientras que en la consola van al canal de error."""
     report, notes = build_report(result, show_logical=show_logical,

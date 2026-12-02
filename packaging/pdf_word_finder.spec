@@ -3,7 +3,7 @@
 Receta de PyInstaller para pdf-word-finder.
 
 Construye dos ejecutables autónomos: la interfaz gráfica y el programa de
-línea de órdenes. Lo más cómodo es usarla mediante scripts/construir.py, que
+línea de comandos. Lo más cómodo es usarla mediante scripts/construir.py, que
 además empaqueta el resultado en un .zip con la licencia y la
 documentación. A mano, en la carpeta del proyecto:
 

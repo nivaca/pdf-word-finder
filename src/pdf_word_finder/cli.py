@@ -1,5 +1,5 @@
 """
-El programa de línea de órdenes: busca palabras o frases en un PDF e informa
+El programa de línea de comandos: busca palabras o frases en un PDF e informa
 dónde aparecen.
 
 © Nicolás Vaughan 2026. Distribuido bajo la licencia GNU GPL, versión 3 o

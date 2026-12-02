@@ -1,6 +1,6 @@
 """La búsqueda: cada término en cada página.
 
-La usan por igual el programa de línea de órdenes y la interfaz gráfica, de
+La usan por igual el programa de línea de comandos y la interfaz gráfica, de
 modo que los dos encuentran siempre lo mismo.
 """
 

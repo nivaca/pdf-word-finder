@@ -34,7 +34,7 @@ El programa y su README están en español; hay un README en inglés,
 - La receta `pdf_word_finder.spec` está ahora en el repositorio; antes el
   `.gitignore` la dejaba fuera.
 - Las funciones del paquete lanzan excepciones (`PdfError`,
-  `PatternError`) en vez de terminar el programa, y la línea de órdenes y la
+  `PatternError`) en vez de terminar el programa, y la línea de comandos y la
   ventana comparten la búsqueda (`search()`), el informe y la exportación a
   TXT y CSV. La ventana ya no tiene su propia copia del bucle de búsqueda ni
   de la exportación a CSV.

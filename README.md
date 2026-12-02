@@ -69,7 +69,7 @@ Requiere Python 3.14 o posterior.
 
 El programa es un paquete de Python que se instala con `pip` desde la
 carpeta del proyecto. La instalación trae la única dependencia, `pypdf`, y
-deja dos órdenes: `pdf-word-finder`, el programa de línea de órdenes, y
+deja dos órdenes: `pdf-word-finder`, el programa de línea de comandos, y
 `pdf-word-finder-gui`, la ventana (§10).
 
 ```bash
@@ -108,7 +108,7 @@ Sin instalar nada, basta tener `pypdf` y trabajar desde la carpeta `src/`:
 ```bash
 pip install "pypdf[crypto]"
 cd src
-python -m pdf_word_finder libro.pdf amor     # línea de órdenes
+python -m pdf_word_finder libro.pdf amor     # línea de comandos
 python -m pdf_word_finder.gui                # ventana
 ```
 
@@ -131,7 +131,7 @@ src/pdf_word_finder/     el programa
     patterns.py          de un término a una expresión regular
     search.py            la búsqueda, común a la consola y a la ventana
     report.py            el informe y la exportación a TXT y CSV
-    cli.py               el programa de línea de órdenes
+    cli.py               el programa de línea de comandos
     gui.py               la interfaz gráfica (tkinter)
     _argparse_es.py      los mensajes de argparse, en español
 tests/                   las pruebas (pytest)
@@ -228,7 +228,7 @@ pdf-word-finder libro.pdf --words-file terminos.txt
 ```
 
 Los términos del archivo se suman a los que se escriban en la línea de
-órdenes, así que ambas cosas pueden combinarse.
+comandos, así que ambas cosas pueden combinarse.
 
 ---
 
@@ -302,7 +302,7 @@ siempre en inglés; no está en mi mano traducirla.
 | `--csv ARCHIVO` | escribe además los resultados en un CSV |
 
 Los nombres de las opciones se dejaron en inglés a propósito, porque es la
-convención de las herramientas de línea de órdenes y porque así se pueden
+convención de las herramientas de línea de comandos y porque así se pueden
 copiar de la documentación de otras utilidades sin sorpresas. Toda la ayuda,
 en cambio, y todos los mensajes están en español.
 
@@ -479,14 +479,14 @@ python -m pdf_word_finder.gui      # sin instalar, desde la carpeta src/
 ```
 
 No duplica ni una línea de la lógica de búsqueda: **la ventana y la línea de
-órdenes son dos módulos del mismo paquete** (`gui.py` y `cli.py`) y llaman a
+comandos son dos módulos del mismo paquete** (`gui.py` y `cli.py`) y llaman a
 las mismas funciones: `search()` para buscar, `build_report()` para componer
 el informe, `write_txt()` y `write_csv()` para exportar. Cualquier corrección
 que se haga en la extracción del texto, en la normalización o en la
 construcción de patrones se refleja en las dos sin tocarlas. No pueden
 desincronizarse.
 
-La ventana ofrece lo mismo que la línea de órdenes: selector de archivo,
+La ventana ofrece lo mismo que la línea de comandos: selector de archivo,
 recuadro para escribir los términos (uno por renglón, con `re:` y `#` igual
 que en un archivo de lista), casillas para todas las opciones, resultados en
 tipografía monoespaciada, casilla para pasar del informe de lista al
@@ -516,7 +516,7 @@ código:
 **Los errores no cierran la ventana.** Las funciones del paquete no terminan
 el programa cuando el PDF no se puede abrir o una expresión regular está mal
 formada: lanzan una excepción (`PdfError`, `PatternError`). La línea de
-órdenes la convierte en un mensaje de error y un código de salida; la
+comandos la convierte en un mensaje de error y un código de salida; la
 ventana, en un cuadro de diálogo con el mismo mensaje.
 
 **La búsqueda corre en un hilo aparte.** Extraer el texto de un libro entero
