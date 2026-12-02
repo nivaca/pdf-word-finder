@@ -16,6 +16,8 @@ El programa y su README están en español; hay un README en inglés,
 - `scripts/test.py` corre las pruebas a la vez, cada archivo en un proceso
   de pytest propio, tantos como procesadores (`-j N` lo cambia), y sale con
   1 si alguna falla, con la salida de los archivos que fallaron.
+- Las versiones se publican solo en GitHub; el repositorio de Codeberg ya
+  no se mantiene al día.
 
 ## 1.6 — 2026-11-21
 

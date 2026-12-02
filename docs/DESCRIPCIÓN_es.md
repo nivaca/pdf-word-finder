@@ -58,7 +58,7 @@ pdf-word-finder está bajo la GPL, versión 3 o posterior. pypdf es BSD-3-Clause
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux con KDE Plasma, con Python 3.15 para el trabajo diario y Python 3.14 para comprobar la versión mínima, y con uv para los entornos de prueba y de construcción. El código se gestiona con git y está publicado en GitHub (https://github.com/nivaca/pdf-word-finder) y en Codeberg (https://codeberg.org/nivaca/pdf-word-finder). Los paquetes de cada versión están en la página de *releases* de GitHub.
+Fue desarrollado en Fedora Linux con KDE Plasma, con Python 3.15 para el trabajo diario y Python 3.14 para comprobar la versión mínima, y con uv para los entornos de prueba y de construcción. El código se gestiona con git y está publicado en GitHub (https://github.com/nivaca/pdf-word-finder). Los paquetes de cada versión están en la página de *releases* de GitHub.
 
 Se instala desde la carpeta del proyecto con `pip install .` (o `pipx install .`, `uv tool install .`), que deja las órdenes `pdf-word-finder` y `pdf-word-finder-gui`. Sin instalarlo, basta tener pypdf y ejecutar `python -m pdf_word_finder` o `python -m pdf_word_finder.gui` desde la carpeta `src/`. En Windows, `windows\pdf-word-finder.bat` hace todo eso con un doble clic, y `windows\crear-acceso-directo.bat` pone el programa en el menú de inicio. Los paquetes de PyInstaller se descomprimen y se ejecutan tal cual.
 

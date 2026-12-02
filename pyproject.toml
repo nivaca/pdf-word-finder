@@ -35,7 +35,7 @@ pdf-word-finder-gui = "pdf_word_finder.gui:main"
 
 [project.urls]
 Homepage = "https://github.com/nivaca/pdf-word-finder"
-Source = "https://codeberg.org/nivaca/pdf-word-finder"
+Source = "https://github.com/nivaca/pdf-word-finder"
 Changelog = "https://github.com/nivaca/pdf-word-finder/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]

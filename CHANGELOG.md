@@ -14,6 +14,8 @@ README are in Spanish; an English README is in `README_en.md`.
 - `scripts/test.py` runs the tests at once, each file in a pytest process
   of its own, as many as there are processors (`-j N` changes it), and
   exits with 1 if any fails, with the output of the files that failed.
+- Releases are published on GitHub only; the Codeberg repository is no
+  longer kept up to date.
 
 ## 1.6 — 2026-11-21
 
