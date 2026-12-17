@@ -4,6 +4,11 @@
 
 *Versión en español: [README.md](README.md).*
 
+Every release since 1.7 is also kept on Zenodo, with the source and the
+same signed files:
+[10.5281/zenodo.25329096](https://doi.org/10.5281/zenodo.25329096) (this DOI
+always leads to the newest version).
+
 This program searches a list of words, phrases or regular expressions inside
 a PDF file, and it tells you **on which pages each one appears**. It always
 makes a difference between the two page numbering systems that live
@@ -150,6 +155,7 @@ src/pdf_word_finder/     the program
 tests/                   the tests (pytest)
 packaging/               the PyInstaller recipe and its two launchers
 scripts/                 construir.py, subir_version.py and test.py
+tools/                   zenodo.py, the deposit of each release on Zenodo
 windows/                 the launcher and the shortcut for Windows
 docs/                    the open-source software used, and its licenses
 pyproject.toml           the data of the package and its dependencies
@@ -803,6 +809,20 @@ gh release create 1.7 \
 
 The packages must be built on each operating system, so by hand you can
 only attach the one of the machine in front of you.
+
+Last, after GitHub, the release is deposited on Zenodo, with the data of
+`.zenodo.json`. `tools/zenodo.py` gathers in `build/zenodo/` the source of
+the tag and the files of `build/release/SHA256SUMS`, with their
+signatures, checks every signature with the published key, and uploads
+them as a new version of the same deposit (the concept DOI does not
+change). The token is kept once in the desktop keyring
+(`secret-tool store --label="Zenodo token" service zenodo`):
+
+```bash
+python tools/zenodo.py collect --tag 1.7 --packages
+python tools/zenodo.py upload --dry-run      # what would be sent
+python tools/zenodo.py upload --publish
+```
 
 ### If Windows or macOS refuse to open it
 

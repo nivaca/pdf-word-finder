@@ -4,6 +4,11 @@
 
 *English version: [README_en.md](README_en.md).*
 
+Cada versión, desde la 1.7, se guarda también en Zenodo, con el código fuente
+y los mismos archivos firmados:
+[10.5281/zenodo.25329096](https://doi.org/10.5281/zenodo.25329096) (este DOI
+lleva siempre a la versión más reciente).
+
 Busca una lista de palabras, frases o expresiones regulares dentro de un
 archivo PDF e informa **en qué páginas aparece cada una**, distinguiendo
 siempre entre los dos sistemas de numeración que conviven en un PDF.
@@ -138,6 +143,7 @@ src/pdf_word_finder/     el programa
 tests/                   las pruebas (pytest)
 packaging/               la receta de PyInstaller y sus dos lanzadores
 scripts/                 construir.py, subir_version.py y test.py
+tools/                   zenodo.py, el depósito de cada versión en Zenodo
 windows/                 el lanzador y el acceso directo para Windows
 docs/                    el software libre usado y sus licencias
 pyproject.toml           los datos del paquete y sus dependencias
@@ -781,6 +787,20 @@ gh release create 1.7 \
 
 Los paquetes deben construirse en cada sistema operativo, de modo que a mano
 solo podrá adjuntar el de la máquina que tenga delante.
+
+Por último, después de GitHub, la versión se deposita en Zenodo, con los
+datos de `.zenodo.json`. `tools/zenodo.py` reúne en `build/zenodo/` el
+código fuente de la etiqueta y los archivos de `build/release/SHA256SUMS`,
+con sus firmas, comprueba todas las firmas con la clave publicada, y los
+sube como una versión nueva del mismo depósito (el DOI de concepto no
+cambia). El token se guarda una vez en el llavero del escritorio
+(`secret-tool store --label="Zenodo token" service zenodo`):
+
+```bash
+python tools/zenodo.py collect --tag 1.7 --packages
+python tools/zenodo.py upload --dry-run      # qué se enviaría
+python tools/zenodo.py upload --publish
+```
 
 ### Si Windows o macOS se resisten a abrirlo
 

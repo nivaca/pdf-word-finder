@@ -20,7 +20,7 @@ Alrededor del paquete, `packaging/` guarda la receta de PyInstaller y dos archiv
 
 ## Implementación
 
-Está escrito en Python 3.14 o posterior: unos 4400 renglones en 33 archivos de código, de los cuales 2439 son el paquete y 1041 las pruebas. Lee el PDF con pypdf (y cryptography, para los archivos cifrados); si está instalado PyMuPDF, extrae el texto con él, porque respeta mejor el orden de lectura en páginas a dos columnas o con notas. La ventana usa Tkinter y la línea de comandos, argparse. Las órdenes `pdf-word-finder` y `pdf-word-finder-gui` las declara `pyproject.toml`.
+Está escrito en Python 3.14 o posterior: unos 5800 renglones en 35 archivos de código, de los cuales 2439 son el paquete, 875 `tools/zenodo.py` y 1567 las pruebas. Lee el PDF con pypdf (y cryptography, para los archivos cifrados); si está instalado PyMuPDF, extrae el texto con él, porque respeta mejor el orden de lectura en páginas a dos columnas o con notas. La ventana usa Tkinter y la línea de comandos, argparse. Las órdenes `pdf-word-finder` y `pdf-word-finder-gui` las declara `pyproject.toml`.
 
 ### Los rótulos de página
 
@@ -50,7 +50,7 @@ PyInstaller construye una carpeta con los dos programas y, al lado, el intérpre
 
 ## Validación
 
-Hay 81 pruebas automáticas, con pytest, que corren en Python 3.14, la versión mínima, y en 3.15; `scripts/test.py` las reparte en un proceso por archivo y las corre a la vez, en unos tres segundos. Generan sus propios PDF pequeños, con y sin árbol `/PageLabels`, de modo que el repositorio no guarda ninguno. Cubren la normalización y el orden alfabético, los patrones (palabras completas, frases, expresiones regulares, tildes), la extracción de rótulos y los errores de un archivo ausente o dañado, la búsqueda, los dos informes, la exportación a TXT y CSV, la línea de comandos con sus errores y su ayuda en español, la búsqueda en segundo plano (la caché, el progreso, la cancelación), el archivo de ajustes, también dañado, y el resumen de la numeración.
+Hay 102 pruebas automáticas, con pytest, que corren en Python 3.14, la versión mínima, y en 3.15; `scripts/test.py` las reparte en un proceso por archivo y las corre a la vez, en unos siete segundos. Generan sus propios PDF pequeños, con y sin árbol `/PageLabels`, de modo que el repositorio no guarda ninguno. Cubren la normalización y el orden alfabético, los patrones (palabras completas, frases, expresiones regulares, tildes), la extracción de rótulos y los errores de un archivo ausente o dañado, la búsqueda, los dos informes, la exportación a TXT y CSV, la línea de comandos con sus errores y su ayuda en español, la búsqueda en segundo plano (la caché, el progreso, la cancelación), el archivo de ajustes, también dañado, y el resumen de la numeración; las 21 de `tools/zenodo.py` firman con una clave hecha para ellas y suben a un Zenodo de mentira que corre en la prueba.
 
 La ventana se prueba en una pantalla virtual propia (Xvfb), sin que aparezca nada en el escritorio, como la usaría alguien: elegir el PDF, escribir términos, buscar, cambiar opciones, cancelar, copiar y guardar; se comprueba que muestra el mismo informe que la consola. Dos pantallas, de 96 y de 192 dpi, comprueban que en la segunda la ventana, sus botones y su texto miden el doble, y que siguen igual si fontconfig fija 96 dpi. Se miraron además capturas de la ventana a 192 dpi.
 
@@ -68,7 +68,7 @@ pdf-word-finder está bajo la GPL, versión 3 o posterior. pypdf es BSD-3-Clause
 
 ## Ambiente
 
-Fue desarrollado en Fedora Linux con KDE Plasma, con Python 3.15 para el trabajo diario y Python 3.14 para comprobar la versión mínima, y con uv para los entornos de prueba y de construcción. El código se gestiona con git y está publicado en GitHub (https://github.com/nivaca/pdf-word-finder). Los paquetes de cada versión están en la página de *releases* de GitHub.
+Fue desarrollado en Fedora Linux con KDE Plasma, con Python 3.15 para el trabajo diario y Python 3.14 para comprobar la versión mínima, y con uv para los entornos de prueba y de construcción. El código se gestiona con git y está publicado en GitHub (https://github.com/nivaca/pdf-word-finder). Los paquetes de cada versión están en la página de *releases* de GitHub, firmados, con la clave pública al lado. Desde la 1.7 cada versión se deposita también en Zenodo, con el código fuente y los mismos archivos firmados (`tools/zenodo.py`, con los datos de `.zenodo.json`), bajo el DOI 10.5281/zenodo.25329096, que lleva siempre a la versión más reciente.
 
 Se instala desde la carpeta del proyecto con `pip install .` (o `pipx install .`, `uv tool install .`), que deja las órdenes `pdf-word-finder` y `pdf-word-finder-gui`. Sin instalarlo, basta tener pypdf y ejecutar `python -m pdf_word_finder` o `python -m pdf_word_finder.gui` desde la carpeta `src/`. En Windows, `windows\pdf-word-finder.bat` hace todo eso con un doble clic, y `windows\crear-acceso-directo.bat` pone el programa en el menú de inicio. Los paquetes de PyInstaller se descomprimen y se ejecutan tal cual.
 

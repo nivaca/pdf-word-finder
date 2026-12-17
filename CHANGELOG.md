@@ -5,6 +5,14 @@ All notable changes to pdf-word-finder. The releases are on
 1.6 and 1.7 have release pages; 1.2 to 1.23 are only tags). The program and its
 README are in Spanish; an English README is in `README_en.md`.
 
+## Unreleased
+
+- Every release is also deposited on Zenodo, with a DOI:
+  `tools/zenodo.py` (from py-abbr, with its tests) and `.zenodo.json`. 1.7
+  is there, under the concept DOI
+  [10.5281/zenodo.25329096](https://doi.org/10.5281/zenodo.25329096); the
+  READMEs give it, and §11 explains the step.
+
 ## 1.7 — 2026-12-17
 
 ### Changed

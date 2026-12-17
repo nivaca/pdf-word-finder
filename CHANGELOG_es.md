@@ -6,6 +6,14 @@ Los cambios notables de pdf-word-finder. Las versiones publicadas están en
 El programa y su README están en español; hay un README en inglés,
 `README_en.md`.
 
+## Sin publicar
+
+- Cada versión se deposita también en Zenodo, con un DOI: `tools/zenodo.py`
+  (el de py-abbr, con sus pruebas) y `.zenodo.json`. La 1.7 ya está, con el
+  DOI de concepto
+  [10.5281/zenodo.25329096](https://doi.org/10.5281/zenodo.25329096); los
+  README lo dan, y el §11 explica el paso.
+
 ## 1.7 — 2026-12-17
 
 ### Cambios

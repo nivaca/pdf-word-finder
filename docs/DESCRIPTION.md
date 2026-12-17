@@ -195,12 +195,20 @@ tiny bitmap fonts, so `pyproject.toml` now asks `uv` for the system's
 Python, and the window warns when it gets such a Tk. I also replaced the
 Spanish angle quotes of the messages and of the reports by “ ”.
 
+Version 1.7 was also the first signed release: the tag, the ZIP and the
+list of its checksums carry my signature, and the public key goes with
+them. It was also the first one kept on Zenodo, with the source and the
+same signed files, under the DOI 10.5281/zenodo.25329096, which always
+leads to the newest version. The deposit took three attempts, because
+Zenodo's servers failed in the middle of the upload; the files already
+there were checked and kept, and only the missing ones were sent again.
+
 Testing
 -------
 
-There are 81 tests (`tests/`, with pytest), which run with Python 3.14,
+There are 102 tests (`tests/`, with pytest), which run with Python 3.14,
 the oldest supported, and with Python 3.15; `scripts/test.py` runs each
-file in a process of its own, all at once, in about three seconds. They
+file in a process of its own, all at once, in about seven seconds. They
 make their own small PDFs, with and without a `/PageLabels` tree, so the
 repository keeps no PDF. They check the normalization of the text and the
 Spanish order, the patterns (whole words, phrases, regular expressions,
@@ -209,7 +217,9 @@ progress of the extraction and its cancellation, the errors of a missing or
 broken file, the search, both reports and their typed lines, the TXT and CSV
 exports, and the command line with its errors and its Spanish help. Others
 check the search in the background (the cache, the progress, the
-cancellation) and the settings file, also when it is damaged.
+cancellation) and the settings file, also when it is damaged. The 21
+tests of `tools/zenodo.py` sign with a key made for them and upload to a
+fake Zenodo that runs in the test.
 
 The window is tested on a virtual screen (Xvfb) of its own, so nothing
 appears on the desktop. The tests use it as a person would: they choose a
@@ -223,5 +233,6 @@ Before the reorganization of 1.6, I saved the output of the old program
 for 18 cases (options, formats, exports and errors) and compared it with
 the new one: they differ only in the example of the help. The Linux
 package was built and its window started. The Windows launchers were not
-tested on Windows for this version. The program now has 33 files of code,
-around 4,400 lines: 2,439 in the package and 1,041 in the tests.
+tested on Windows for this version. The program now has 35 files of code,
+around 5,800 lines: 2,439 in the package, 875 in `tools/zenodo.py` and
+1,567 in the tests.
