@@ -8,6 +8,42 @@ El programa y su README están en español; hay un README en inglés,
 
 ## Sin publicar
 
+### Cambios
+
+- **La ventana es nueva** (`src/pdf_word_finder/gui/`, un subpaquete de
+  cinco módulos: `app`, `worker`, `settings`, `hidpi`, `widgets`). Las
+  opciones del informe están encima de los resultados y los cambian al
+  instante, sin volver a buscar; cambiar una opción de búsqueda vuelve a
+  buscar sola, sin releer el PDF. Al elegir el PDF se ven sus páginas y su
+  numeración impresa (“i–ii, 1–5”). Una barra cuenta las páginas leídas, y
+  “Cancelar” (o Esc) detiene la búsqueda. Los términos van en negrita y,
+  con el contexto, cada aparición resaltada; las advertencias van en una
+  franja propia, y debajo de los resultados, un resumen de la búsqueda.
+- Menús y atajos de teclado: Ctrl+Intro o F5 busca, Ctrl+O abre un PDF,
+  Ctrl+L carga una lista, Ctrl+S y Ctrl+Mayús+S guardan el TXT y el CSV,
+  F1 explica cómo escribir los términos.
+- La ventana recuerda sus opciones, su tamaño y la última carpeta, en
+  `settings.json` (`~/.config/pdf-word-finder/` en Linux).
+- `pdf-word-finder-gui libro.pdf --words-file lista.txt` la abre con un PDF
+  y una lista de términos.
+- Pantallas HiDPI: todos los tamaños en píxeles siguen la escala de la
+  pantalla, y las fuentes se corrigen cuando fontconfig las dibuja a otra
+  resolución; las pruebas comprueban que a 192 dpi la ventana mide el doble
+  que a 96, letras incluidas. `pyproject.toml` le pide a `uv` el Python del
+  sistema, cuyo Tk tiene fuentes escalables.
+- Comillas “ ” en todas partes, también en el informe detallado (`“amor”:
+  3 apariciones en 3 páginas`) y en los mensajes de error.
+- `report.report_lines()` devuelve el informe en renglones con su clase
+  (`Line`), y `extraction.page_count()` y `describe_labels()` dan las
+  páginas y la numeración de un PDF sin extraer el texto; `extract_pages()`
+  acepta una función de progreso. El informe detallado también sigue a
+  `--sort`.
+- 81 pruebas (eran 43), con nuevas para la ventana en una pantalla virtual
+  a 96 y a 192 dpi, la búsqueda en segundo plano, los ajustes y el resumen
+  de la numeración.
+
+### Otros
+
 - `scripts/construir.py` deja todo en `build/`, y nada en `dist/`: la
   carpeta del programa y el ZIP, en `build/release/`
   (`build/release/pdf-word-finder-SISTEMA-VERSIÓN.zip`), y el trabajo
@@ -115,7 +151,7 @@ El programa y su README están en español; hay un README en inglés,
 - El texto de un PDF se extrae una vez y se guarda para las búsquedas
   siguientes.
 - PyMuPDF se importa como `pymupdf`, no con el nombre antiguo `fitz`.
-- La ventana tiene un cuadro «Acerca de…», con la versión y los datos
+- La ventana tiene un cuadro “Acerca de…”, con la versión y los datos
   técnicos (Python, Tcl/Tk, pypdf, PyMuPDF y el sistema), y hace la
   búsqueda en segundo plano.
 - Los scripts pasan a llamarse `pdf_word_finder.py` y

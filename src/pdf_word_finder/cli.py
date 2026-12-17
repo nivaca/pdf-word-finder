@@ -60,14 +60,14 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("pdf", help="ruta del archivo PDF")
     ap.add_argument("words", nargs="*", metavar="TÉRMINO",
                     help="palabras o frases que se han de buscar; si un "
-                         "término empieza por «re:» se interpreta como "
+                         "término empieza por “re:” se interpreta como "
                          "expresión regular")
     ap.add_argument("--words-file", metavar="ARCHIVO",
                     help="archivo con un término por renglón "
-                         "(«#» inicia un comentario)")
+                         "(“#” inicia un comentario)")
     ap.add_argument("--regex", action="store_true",
                     help="trata TODOS los términos como expresiones regulares "
-                         "(también puede prefijarse «re:» a cada término)")
+                         "(también puede prefijarse “re:” a cada término)")
     ap.add_argument("--regex-word", action="store_true",
                     help="exige límites de palabra también en las expresiones "
                          "regulares")
@@ -93,8 +93,9 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--context-width", type=int, default=60, metavar="N",
                     help="caracteres de contexto a cada lado (por omisión: 60)")
     ap.add_argument("--sort", action="store_true",
-                    help="ordena la lista alfabéticamente (por omisión sigue "
-                         "el orden en que se dieron los términos)")
+                    help="ordena los términos alfabéticamente, también en el "
+                         "informe detallado (por omisión siguen el orden en "
+                         "que se dieron)")
     ap.add_argument("--txt", metavar="ARCHIVO",
                     help="escribe la lista, siempre alfabetizada, en un "
                          "archivo de texto")
@@ -107,16 +108,18 @@ def main(argv: list[str] | None = None) -> None:
     ap = build_parser()
     args = ap.parse_args(argv)
 
+    # The terms on the command line first, then those of the file
     terms: list[str] = list(args.words)
     if args.words_file:
         try:
             with open(args.words_file, encoding="utf-8") as fh:
                 terms += read_terms(fh)
         except OSError as exc:
-            sys.exit(f"error: no se pudo leer «{args.words_file}»: {exc}")
+            sys.exit(f"error: no se pudo leer “{args.words_file}”: {exc}")
     if not terms:
         ap.error("no se indicó ningún término de búsqueda")
 
+    # Snippets are made only when they will be shown
     opts = Options(regex=args.regex, regex_word=args.regex_word,
                    substring=args.substring,
                    case_sensitive=args.case_sensitive,
@@ -125,6 +128,7 @@ def main(argv: list[str] | None = None) -> None:
                    context_width=args.context_width if args.context else None)
     try:
         result = search(extract_pages(args.pdf), terms, opts)
+    # A bad file or a bad pattern: one line, no traceback
     except (PdfError, PatternError) as exc:
         sys.exit(f"error: {exc}")
 
@@ -140,11 +144,12 @@ def main(argv: list[str] | None = None) -> None:
     if report:
         print(report)
 
+    # The two exports are made after the report, and say where they went
     if args.txt:
         try:
             n = write_txt(args.txt, result, args.show_logical)
         except OSError as exc:
-            sys.exit(f"error: no se pudo escribir «{args.txt}»: {exc}")
+            sys.exit(f"error: no se pudo escribir “{args.txt}”: {exc}")
         print(f"lista de {n} {plural(n, 'entrada', 'entradas')} escrita "
               f"en {args.txt}", file=sys.stderr)
 
@@ -152,7 +157,7 @@ def main(argv: list[str] | None = None) -> None:
         try:
             write_csv(args.csv, result)
         except OSError as exc:
-            sys.exit(f"error: no se pudo escribir «{args.csv}»: {exc}")
+            sys.exit(f"error: no se pudo escribir “{args.csv}”: {exc}")
         print(f"CSV escrito en {args.csv}", file=sys.stderr)
 
 

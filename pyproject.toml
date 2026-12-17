@@ -41,5 +41,10 @@ Changelog = "https://github.com/nivaca/pdf-word-finder/blob/main/CHANGELOG.md"
 [tool.setuptools.dynamic]
 version = { attr = "pdf_word_finder.__version__" }
 
+[tool.uv]
+# El Python del sistema: el que descarga uv trae un Tk sin Xft, con fuentes
+# de mapa de bits que salen diminutas en una pantalla HiDPI
+python-preference = "system"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

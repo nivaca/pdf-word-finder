@@ -18,7 +18,7 @@ def is_regex_term(term: str, as_regex: bool) -> bool:
 
 
 def display_term(term: str) -> str:
-    """Quita el prefijo «re:» para que el rótulo sirva tal cual en un índice."""
+    """Quita el prefijo “re:” para que el rótulo sirva tal cual en un índice."""
     return term.removeprefix(RE_PREFIX)
 
 
@@ -57,4 +57,4 @@ def build_pattern(term: str, *, as_regex: bool = False,
         return re.compile(body, flags)
     except re.error as exc:
         raise PatternError(
-            f"expresión regular mal formada «{term}»: {exc}") from None
+            f"expresión regular mal formada “{term}”: {exc}") from None

@@ -144,7 +144,8 @@ src/pdf_word_finder/     the program
     search.py            the search, shared by the console and the window
     report.py            the report and the export to TXT and CSV
     cli.py               the command line program
-    gui.py               the graphical interface (tkinter)
+    gui/                 the graphical interface (tkinter): app, worker,
+                         settings, hidpi, widgets
     _argparse_es.py      the messages of argparse, in Spanish
 tests/                   the tests (pytest)
 packaging/               the PyInstaller recipe and its two launchers
@@ -208,7 +209,7 @@ With `--detailed` you get instead the long report, with the count for each
 term and one page per line:
 
 ```
-«amor»: 7 apariciones en 3 páginas
+“amor”: 7 apariciones en 3 páginas
     i
     1 ×4
     4 ×2
@@ -289,7 +290,7 @@ If an expression is malformed, the program stops with a clear message
 instead of a stack trace:
 
 ```
-error: expresión regular mal formada «amor(»: missing ), unterminated subpattern at position 4
+error: expresión regular mal formada “amor(”: missing ), unterminated subpattern at position 4
 ```
 
 ("expresión regular mal formada" means "malformed regular expression".) The
@@ -313,7 +314,7 @@ always in English.
 | `--detailed` | long report instead of the compact list |
 | `--context` | shows a fragment of each occurrence (implies `--detailed`) |
 | `--context-width N` | width of the fragment (60 characters by default) |
-| `--sort` | sorts the list alphabetically |
+| `--sort` | sorts the terms alphabetically (in the list and in the detailed report) |
 | `--txt FILE` | exports the alphabetized list to a text file |
 | `--csv FILE` | also writes the results to a CSV |
 
@@ -368,7 +369,7 @@ pdf-word-finder libro.pdf amor --context --context-width 80
 ```
 
 ```
-«amor»: 2 apariciones en 2 páginas
+“amor”: 2 apariciones en 2 páginas
     i
         …Prefacio: el amor cortés y la philología medieval…
     1
@@ -487,41 +488,110 @@ you need to compare it.
 
 ## 10. Graphical interface
 
-The command `pdf-word-finder-gui` opens a simple window, for people who
-prefer not to use the console, or for occasional searches where it is not
-worth to remember the options.
+The command `pdf-word-finder-gui` opens a window, for those who prefer not
+to use the console, or for occasional searches where remembering the options
+is not worth it. The PDF (and a list of terms) can be given when it opens:
 
 ```bash
 pdf-word-finder-gui
-python -m pdf_word_finder.gui      # without installing, from the folder src/
+pdf-word-finder-gui book.pdf --words-file names.txt
+python -m pdf_word_finder.gui      # without installing, from the src/ folder
 ```
 
-It does not duplicate a single line of the search logic: **the window and
-the command line are two modules of the same package** (`gui.py` and
-`cli.py`), and they call the same functions: `search()` to search,
-`build_report()` to make the report, `write_txt()` and `write_csv()` to
-export. Any correction you make in the text extraction, in the
-normalization or in the construction of patterns appears in both without
-touching them. They cannot get out of sync.
+It does not duplicate one line of the search logic: **the window and the
+command line are two parts of the same package** (`gui/` and `cli.py`) and
+call the same functions: `search()` to search, `report_lines()` to compose
+the report, `write_txt()` and `write_csv()` to export. Any correction made
+to the extraction of the text, the normalization or the building of
+patterns reaches both without touching them.
 
-The window offers the same as the command line: a file selector, a box to
-write the terms (one per line, with `re:` and `#` like in a list file),
-checkboxes for all the options, results in a monospaced font, a checkbox to
-change from the list report to the detailed one, and buttons to save the
-alphabetized list as TXT, export the CSV or copy the report to the
-clipboard. The button "Cargar lista..." (Load list) lets you load a file of
-terms that you already prepared.
+### The window
 
-On the right side, the button **"Acerca de..."** (About) opens a window with
-the version, the author, a summary of the license and a section of technical
-data: the version of Python and of Tcl/Tk, the version of pypdf, if PyMuPDF
-is installed (and so which of the two is extracting the text), if the
-program runs from the source code or as a standalone executable, and the
-operating system. A button copies all of this to the clipboard. This is not
-decoration: when somebody reports that "it does not find a word that is
-there", the first thing you need to know is which extractor read the PDF.
+On the left, what is searched; on the right, what was found. The line
+between them can be moved.
 
-It only needs **tkinter**, which comes with Python. If it is missing on
+- **On top, the PDF**, with “Abrir…” or by typing the path. As soon as it
+  is chosen, the window says how many pages it has and what its printed
+  numbering is (“7 páginas · numeración impresa: i–ii, 1–5”), or that it has
+  none and the sequential one will be used. So one knows before searching
+  whether the numbers of the report will be those of the book.
+- **The terms**, one per line, with `re:` and `#` as in a list file; below,
+  how many there are, and “Cargar lista…”, which adds those of a file. F1
+  explains how to write them.
+- **The search options**, each with a help text that appears when the
+  mouse rests on it. If there are results already, changing one of them
+  searches again by itself, without reading the PDF again.
+- **The report options**, above the results: list, detailed or with
+  context (and how many characters on each side), alphabetical order,
+  sequential page. These do not search again: the report is composed again
+  at once from the last result.
+- **The results**, with the term in bold and, in the report with context,
+  each hit highlighted inside its snippet. The warnings (pages without
+  text, terms without hits, a PDF without printed numbering) go in a yellow
+  band of their own, and below, a summary: “9 apariciones en 5 de 7
+  páginas · 3 de 4 términos encontrados”. If the terms or the PDF change
+  afterwards, the summary says so.
+- **Copiar, Guardar TXT… and Exportar CSV…**, next to the report options.
+  “Copiar” copies the report as it is shown, without the warnings.
+
+While it searches, a bar counts the pages read and “Cancelar” (or Esc)
+stops the search. If the PDF or the terms are missing, the status bar says
+so and puts the cursor where something is needed; errors (a damaged PDF, a
+malformed expression) are told in a dialog, and a PDF that cannot be opened,
+already next to its path.
+
+Keyboard shortcuts (Cmd instead of Ctrl on macOS):
+
+| Key | Action |
+|---|---|
+| Ctrl+Enter, F5 | Search |
+| Esc | Cancel the search |
+| Ctrl+O | Open a PDF |
+| Ctrl+L | Load a list of terms |
+| Ctrl+S | Save the list (TXT) |
+| Ctrl+Shift+S | Export the results (CSV) |
+| Ctrl+Shift+C | Copy the report |
+| F1 | How to write the terms |
+| Ctrl+Q | Quit |
+
+**Ayuda → Acerca de** shows the version, the authorship, a summary of the
+license and the technical data: the versions of Python and Tcl/Tk, the
+version of pypdf, whether PyMuPDF is installed (and so which of the two is
+extracting the text), whether the program runs from the source code or as a
+standalone executable, and the operating system. A button copies all of it
+to the clipboard. It is not decoration: when someone reports that “it does
+not find a word that is there”, the first thing to know is which extractor
+read the PDF.
+
+### What it remembers
+
+On closing, the window saves the options, its size and the last folder used,
+and takes them back the next time. They are kept in `settings.json`, in:
+
+- Linux: `~/.config/pdf-word-finder/` (or `$XDG_CONFIG_HOME/pdf-word-finder/`);
+- Windows: `%APPDATA%\pdf-word-finder\`;
+- macOS: `~/Library/Application Support/pdf-word-finder/`.
+
+Deleting that file brings back the default values. If it is damaged, the
+window ignores it and opens with the defaults.
+
+### High-resolution screens
+
+On a HiDPI screen (with a scale of 2, for example) the window looks the
+same as on an ordinary one, only sharper: every size given in pixels
+(margins, widths, the window itself) is multiplied by the scale of the
+screen, and the fonts are corrected when fontconfig draws them at another
+resolution than the screen's (a `fonts.conf` that sets `dpi` to 96, for
+example). The tests check it: on a virtual screen of 192 dpi the window is
+twice as big as on one of 96, letters included.
+
+It needs a Tk with scalable fonts (Xft), such as the one of the system's
+Python. The Python that `uv` downloads brings a Tk without Xft, with bitmap
+fonts that come out tiny on a HiDPI screen; this is why `pyproject.toml`
+asks `uv` for the system's Python, and the window warns in the console when
+it gets such a Tk.
+
+It only requires **tkinter**, which comes with Python. If it is missing on
 Linux:
 
 ```bash
@@ -529,25 +599,38 @@ sudo apt install python3-tk          # Debian, Ubuntu
 sudo dnf install python3-tkinter     # Fedora
 ```
 
-Three internal decisions that are good to know, in case one day you modify
-the code:
+### Inside
 
-**Errors don't close the window.** The functions of the package do not stop
+The subpackage `gui/` has five modules: `app` (the window), `worker` (the
+reading and the search, in the background), `settings` (the settings it
+remembers), `hidpi` (the scale of the screen and of the fonts) and
+`widgets` (the help tooltip and the text box with scrollbars).
+
+**Errors do not close the window.** The functions of the package do not end
 the program when the PDF cannot be opened or a regular expression is
 malformed: they raise an exception (`PdfError`, `PatternError`). The command
 line turns it into an error message and an exit code; the window, into a
-dialog box with the same message.
+dialog with the same message.
 
 **The search runs in a separate thread.** Extracting the text of a whole
-book takes some seconds, and doing it in the main thread would freeze the
-window. The result comes back through a queue, which the main thread checks
-every tenth of a second, because tkinter does not allow another thread to
-touch the widgets. Also, the format of the report is made by `report.py` and
-not by the interface, so here too there cannot be two versions that
-diverge. The only difference is that in the window the warnings are shown
-together with the results, while in the console they go to the error
-channel. Also, the extracted text stays in memory: if you change a checkbox
-and search again, the PDF is not read again.
+book takes several seconds, and doing it in the main thread would freeze
+the window. The progress and the result come back through a queue, which
+the main thread checks every 50 milliseconds, because tkinter does not allow
+another thread to touch the widgets. To cancel, the thread checks a signal
+after each page.
+
+**The extracted text stays in memory**, with the modification time of the
+file: searching the same PDF again does not read it again, unless it
+changed. This is why the window always asks for the context snippets, even
+when it does not show them: switching to the report with context does not
+need a new search.
+
+**The report is composed by `report.py`**, not by the window:
+`report_lines()` returns the lines with their kind (heading, page,
+snippet…) and the window only gives them a style. What the window shows and
+what the console prints is, therefore, the same text; the only difference is
+that in the window the warnings go in their band, while in the console they
+go to the error channel.
 
 ---
 

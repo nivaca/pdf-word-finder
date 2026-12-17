@@ -51,10 +51,11 @@ class Result:
 
 
 def read_terms(lines: Iterable[str]) -> list[str]:
-    """Los términos de una lista, uno por renglón. «#» inicia un
+    """Los términos de una lista, uno por renglón. “#” inicia un
     comentario y los renglones vacíos se saltan."""
     terms = []
     for line in lines:
+        # Everything after “#” is a comment
         line = line.split("#", 1)[0].strip()
         if line:
             terms.append(line)
@@ -62,6 +63,7 @@ def read_terms(lines: Iterable[str]) -> list[str]:
 
 
 def _snippet(page: str, start: int, end: int, width: int) -> str:
+    # WIDTH characters on each side, with “…” where the page goes on
     a, b = max(0, start - width), min(len(page), end + width)
     return (("…" if a else "") + page[a:b].strip()
             + ("…" if b < len(page) else ""))
@@ -70,10 +72,12 @@ def _snippet(page: str, start: int, end: int, width: int) -> str:
 def search(doc: Document, terms: list[str], opts: Options) -> Result:
     """Busca los términos en el documento. Lanza PatternError si una
     expresión regular está mal formada."""
+    # Pages and terms are normalised the same way, so that they compare
     pages = [normalise(t, dehyphenate=opts.dehyphenate,
                        ignore_accents=opts.ignore_accents)
              for t in doc.texts]
 
+    # One compiled pattern per term (a repeated term counts once)
     patterns = {t: build_pattern(t, as_regex=opts.regex,
                                  substring=opts.substring,
                                  case_sensitive=opts.case_sensitive,
@@ -85,6 +89,7 @@ def search(doc: Document, terms: list[str], opts: Options) -> Result:
     for idx, page in enumerate(pages):
         for term, pat in patterns.items():
             matches = list(pat.finditer(page))
+            # Pages without hits are not listed at all
             if not matches:
                 continue
             snippets = []
@@ -94,6 +99,7 @@ def search(doc: Document, terms: list[str], opts: Options) -> Result:
             hits[term].append(Hit(idx + 1, doc.labels[idx], len(matches),
                                   snippets))
 
+    # Blank pages hint at a scan without OCR
     return Result(terms=list(terms), hits=hits, has_labels=doc.has_labels,
                   total_pages=len(pages),
                   empty_pages=sum(1 for p in pages if not p.strip()))

@@ -25,7 +25,7 @@ NÚCLEO = RAÍZ / "src" / "pdf_word_finder" / "__init__.py"
 LÉAMES = [RAÍZ / "README.md", RAÍZ / "README_en.md"]
 
 # Cada patrón lleva la versión en el grupo 1. Se anclan a su contexto en vez
-# de sustituir la cifra suelta: un «1.2» perdido en cualquier renglón del
+# de sustituir la cifra suelta: un “1.2” perdido en cualquier renglón del
 # README bien puede ser otra cosa, y estropearlo sería difícil de advertir.
 PATRONES_LÉAME = [
     r"\*\*Versión (\d+\.\d+(?:\.\d+)?)\*\*",
@@ -76,7 +76,7 @@ def revisar() -> int:
 
 def subir(nueva: str) -> None:
     if not re.fullmatch(r"\d+\.\d+(?:\.\d+)?", nueva):
-        sys.exit(f"error: «{nueva}» no parece un número de versión (1.3, 2.0.1…)")
+        sys.exit(f"error: “{nueva}” no parece un número de versión (1.3, 2.0.1…)")
 
     anterior = versión_actual()
     if anterior == nueva:
@@ -98,7 +98,7 @@ def subir(nueva: str) -> None:
             def reemplazo(m: re.Match) -> str:
                 nonlocal total
                 total += 1
-                # Se conserva lo que rodea a la cifra, incluida la «v» si la
+                # Se conserva lo que rodea a la cifra, incluida la “v” si la
                 # había.
                 return m.group(0)[: m.start(1) - m.start()] + nueva + \
                     m.group(0)[m.end(1) - m.start():]

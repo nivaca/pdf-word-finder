@@ -22,7 +22,7 @@ setlocal
 rem  El programa esta en la carpeta "src", al lado de esta ("windows").
 rem  El acceso arranca en ella, porque "python -m" busca alli el paquete.
 cd /d "%~dp0..\src" 2>nul || goto :sin_programa
-if not exist "pdf_word_finder\gui.py" goto :sin_programa
+if not exist "pdf_word_finder\gui\app.py" goto :sin_programa
 
 rem --- localizar Python -------------------------------------------------
 rem  Se comprueba ejecutandolo: Windows 11 trae un "python" de mentira en
@@ -118,7 +118,7 @@ echo.
 echo   Este archivo debe estar en la carpeta "windows" del programa,
 echo   y al lado, en la carpeta "src", el programa mismo:
 echo.
-echo     src\pdf_word_finder\gui.py
+echo     src\pdf_word_finder\gui\app.py
 echo.
 pause
 exit /b 1

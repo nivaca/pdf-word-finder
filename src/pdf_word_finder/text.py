@@ -38,9 +38,9 @@ def normalise(text: str, *, dehyphenate: bool = True,
 def sort_key(s: str) -> str:
     """Clave de ordenación alfabética española.
 
-    Prescinde de tildes y de mayúsculas —«ámbito» y «Ambito» van donde iría
-    «ambito»— pero conserva la eñe como letra propia, después de la ene:
-    «leña» va detrás de «lengua», como manda el alfabeto español. La ch y la
+    Prescinde de tildes y de mayúsculas —“ámbito” y “Ambito” van donde iría
+    “ambito”— pero conserva la eñe como letra propia, después de la ene:
+    “leña” va detrás de “lengua”, como manda el alfabeto español. La ch y la
     ll se ordenan como c+h y l+l, según la reforma de 1994.
     """
     s = unicodedata.normalize("NFC", s).casefold()

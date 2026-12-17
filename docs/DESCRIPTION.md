@@ -11,7 +11,7 @@ again at 1), and only the printed one is useful to make an index or to find
 a passage in the paper book. Nicolas Vaughan made it in August 2026, for
 this kind of work: the indexes of names and terms of an edition. It has a
 command line program and a small window. Here I explain how it was made,
-in six stages.
+in seven stages.
 
 pdf-word-finder is free software, under the GNU General Public License,
 version 3 or later. It reads the PDF with pypdf (BSD-3-Clause), which uses
@@ -148,23 +148,80 @@ repository: the `.gitignore` excluded all `.spec` files. A new script,
 `scripts/construir.py`, builds the executables and packs them with the
 license and the documentation.
 
+7. A new window
+---------------
+
+The window of 1.6 still had the shape of the first version: one column of
+controls, a button to search, and the report in a box. Each change of
+option meant a new search, and nothing said what the PDF was like until the
+search was over. In December 2026 I rewrote it, as a subpackage,
+`src/pdf_word_finder/gui/`, of five modules.
+
+The window now has two panes. On the left are the PDF, the terms and the
+search options; on the right, the report options over the results. These
+two kinds of option work differently, and this was the main decision. A
+report option (list, detailed, with context, alphabetical order, the
+sequential page) does not search again: the window keeps the last result
+and composes the report anew, at once. A search option does search again,
+by itself, a moment after the change. It does not read the PDF again,
+because the extracted text stays in memory with the modification time of
+the file. For the same reason the window always asks for the context
+snippets: going to the report with context costs nothing.
+
+To make this possible, `report.py` gives the report as typed lines (a
+heading, a page, a snippet, a term without hits), and the window only
+gives them a style: the term in bold, each hit highlighted inside its
+snippet, the warnings in a yellow band apart. The text is the same as in
+the console, which the tests compare. The search runs in a thread that
+reports each page read; the window shows a progress bar, and “Cancelar”
+sets a signal that the thread checks after each page. As soon as a PDF is
+chosen, a second thread reads only its page count and its labels, so the
+window can say, before any search, “7 páginas · numeración impresa: i–ii,
+1–5”. This was the question I always had before searching a new PDF.
+
+There are menus and keyboard shortcuts, help texts on the options, a page
+that explains how to write the terms (F1), and the window remembers its
+options, its size and the last folder in a small JSON file. A missing PDF
+or missing terms are told in the status bar, not in a dialog.
+
+The other half of the work was the HiDPI screen of my laptop, with a scale
+of 2. All the sizes in pixels are now multiplied by the scale of the
+screen. The fonts were a harder problem: my `fonts.conf` fixes the dpi at
+96, and with it Tk 9 draws the text at half its size. The window asks
+fontconfig, through ctypes, at what dpi it draws, and corrects the fonts by
+the difference; this method comes from another program of mine,
+py-lockkeyboard. The Python that `uv` downloads has a Tk without Xft, with
+tiny bitmap fonts, so `pyproject.toml` now asks `uv` for the system's
+Python, and the window warns when it gets such a Tk. I also replaced the
+Spanish angle quotes of the messages and of the reports by “ ”.
+
 Testing
 -------
 
-There are 43 tests (`tests/`, with pytest), which run with Python 3.14,
-the oldest supported, and with Python 3.15. They make their own small
-PDFs, with and without a `/PageLabels` tree, so the repository keeps no
-PDF. They check the normalization of the text and the Spanish order, the
-patterns (whole words, phrases, regular expressions, accents), the
-extraction of labels and the errors of a missing or broken file, the
-search, both reports, the TXT and CSV exports, the command line with its
-errors and its Spanish help, and the search of the window.
+There are 81 tests (`tests/`, with pytest), which run with Python 3.14,
+the oldest supported, and with Python 3.15; `scripts/test.py` runs each
+file in a process of its own, all at once, in about three seconds. They
+make their own small PDFs, with and without a `/PageLabels` tree, so the
+repository keeps no PDF. They check the normalization of the text and the
+Spanish order, the patterns (whole words, phrases, regular expressions,
+accents), the extraction of labels, the summary of the numbering, the
+progress of the extraction and its cancellation, the errors of a missing or
+broken file, the search, both reports and their typed lines, the TXT and CSV
+exports, and the command line with its errors and its Spanish help. Others
+check the search in the background (the cache, the progress, the
+cancellation) and the settings file, also when it is damaged.
+
+The window is tested on a virtual screen (Xvfb) of its own, so nothing
+appears on the desktop. The tests use it as a person would: they choose a
+PDF, write terms, search, change options, cancel, copy and save, and check
+that the window shows the same report as the console. Two screens, of 96
+and 192 dpi, check that the window, its buttons and its text are twice as
+big on the second, and that they stay the same when fontconfig is set to
+96 dpi. I also looked at screenshots of the window at 192 dpi.
 
 Before the reorganization of 1.6, I saved the output of the old program
 for 18 cases (options, formats, exports and errors) and compared it with
-the new one: they differ only in the example of the help. The window was
-checked with a script that makes a search, saves both exports, opens the
-About box and gives a malformed expression. The Linux package was built
-and run. The Windows launchers were not tested on Windows for this
-version. The program now has 25 files of code, around 2,400 lines: 1,185
-in the package and 382 in the tests.
+the new one: they differ only in the example of the help. The Linux
+package was built and its window started. The Windows launchers were not
+tested on Windows for this version. The program now has 33 files of code,
+around 4,400 lines: 2,439 in the package and 1,041 in the tests.

@@ -7,6 +7,41 @@ README are in Spanish; an English README is in `README_en.md`.
 
 ## Unreleased
 
+### Changed
+
+- **The window is new** (`src/pdf_word_finder/gui/`, a subpackage of five
+  modules: `app`, `worker`, `settings`, `hidpi`, `widgets`). The report
+  options sit above the results and change them at once, without searching
+  again; a change to a search option searches again by itself, without
+  reading the PDF again. The PDF's page count and printed numbering
+  (“i–ii, 1–5”) are shown as soon as it is chosen. A progress bar counts
+  the pages, and “Cancelar” (or Esc) stops the search. Terms are in bold
+  and, with context, each hit is highlighted; the warnings go in a band of
+  their own, with a summary of the search below the results.
+- Menus and keyboard shortcuts: Ctrl+Enter or F5 searches, Ctrl+O opens a
+  PDF, Ctrl+L loads a list, Ctrl+S and Ctrl+Shift+S save the TXT and the
+  CSV, F1 explains how to write the terms.
+- The window remembers its options, its size and the last folder, in
+  `settings.json` (`~/.config/pdf-word-finder/` on Linux).
+- `pdf-word-finder-gui libro.pdf --words-file lista.txt` opens with a PDF
+  and a list of terms.
+- HiDPI screens: every size in pixels follows the screen's scale, and the
+  fonts are corrected when fontconfig draws them at another dpi; the tests
+  check that at 192 dpi the window is twice as big as at 96, fonts
+  included. `pyproject.toml` asks `uv` for the system's Python, whose Tk
+  has scalable fonts.
+- Quotes are “ ” everywhere, also in the detailed report (`“amor”: 3
+  apariciones en 3 páginas`) and in the error messages.
+- `report.report_lines()` returns the report as typed lines (`Line`), and
+  `extraction.page_count()` and `describe_labels()` give a PDF's pages and
+  numbering without extracting its text; `extract_pages()` takes a progress
+  function. The detailed report follows `--sort` too.
+- 81 tests (from 43), with new ones for the window on a virtual screen at
+  96 and 192 dpi, the background search, the settings and the label
+  summary.
+
+### Other
+
 - `scripts/construir.py` leaves everything in `build/`, and nothing in
   `dist/`: the program folder and the ZIP in `build/release/`
   (`build/release/pdf-word-finder-SYSTEM-VERSION.zip`), PyInstaller's work

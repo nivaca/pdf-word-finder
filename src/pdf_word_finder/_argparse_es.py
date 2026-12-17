@@ -2,7 +2,7 @@
 
 argparse toma sus cadenas de `gettext`, importadas en el módulo como `_` y
 `ngettext`. Al sustituir esos nombres por una tabla propia, los rótulos
-«usage:», «options:», «error:» etc. salen en español sin necesidad de
+“usage:”, “options:”, “error:” etc. salen en español sin necesidad de
 instalar catálogos .mo. Basta importar este módulo antes de crear el
 analizador.
 """

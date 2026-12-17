@@ -22,7 +22,7 @@ rem  Este archivo vive en la carpeta "windows" del proyecto; el programa,
 rem  en la carpeta "src", al lado. Se trabaja desde "src" porque
 rem  "python -m" busca alli el paquete.
 cd /d "%~dp0..\src" 2>nul || goto :sin_programa
-if not exist "pdf_word_finder\gui.py" goto :sin_programa
+if not exist "pdf_word_finder\gui\app.py" goto :sin_programa
 if not exist "pdf_word_finder\cli.py" goto :sin_programa
 
 rem --- localizar Python -------------------------------------------------
@@ -202,7 +202,7 @@ echo   Faltan archivos. Este archivo debe estar en la carpeta
 echo   "windows" del programa, y al lado, en la carpeta "src", el
 echo   programa mismo:
 echo.
-echo     src\pdf_word_finder\gui.py
+echo     src\pdf_word_finder\gui\app.py
 echo     src\pdf_word_finder\cli.py   (y los demas)
 echo     windows\pdf-word-finder.bat   (este archivo)
 echo.

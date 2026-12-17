@@ -23,11 +23,11 @@ que la tradición tipográfica exige:
 
 | Situación | Secuencial | Rotulada |
 |---|---|---|
-| Cubierta y portada sin numerar | 1, 2 | *(sin rótulo o «C-1»)* |
+| Cubierta y portada sin numerar | 1, 2 | *(sin rótulo o “C-1”)* |
 | Preliminares en romanas bajas | 3–14 | i–xii |
 | Cuerpo de la obra | 15– | 1– |
 | Reinicio en el segundo volumen | 320– | 1– |
-| Láminas intercaladas | 88 | «Lám. IV» |
+| Láminas intercaladas | 88 | “Lám. IV” |
 
 En una edición corriente, entonces, la página **secuencial 15** es la
 **rotulada 1**: un desfase de catorce unidades que hace inservible cualquier
@@ -52,7 +52,7 @@ amor i [sec. 1], 1 [sec. 3], 4 [sec. 6]
 
 Si el PDF carece de árbol `/PageLabels`, el programa lo advierte
 explícitamente en lugar de fingir una numeración rotulada inexistente
-(cuidado con esto: `pypdf` devuelve por su cuenta «1, 2, 3…» cuando no hay
+(cuidado con esto: `pypdf` devuelve por su cuenta “1, 2, 3…” cuando no hay
 rótulos, y ese silencio es justamente lo que aquí se quiso evitar). En ese
 caso los números impresos son, forzosamente, los secuenciales.
 
@@ -94,7 +94,7 @@ Si `pymupdf` está instalado, el programa lo usa automáticamente para extraer
 el texto, porque respeta mejor el orden de lectura en páginas a dos
 columnas, con notas al pie o con aparato crítico. Si no está, recurre a
 `pypdf`, que basta para textos de composición sencilla. No hay que indicar
-nada: la elección es automática, y el botón «Acerca de…» de la interfaz
+nada: la elección es automática, y el botón “Acerca de…” de la interfaz
 gráfica dice cuál de los dos está en uso (§10).
 
 > **Nota.** PyMuPDF se importa como `pymupdf`, no con el antiguo `fitz`. Ese
@@ -132,7 +132,8 @@ src/pdf_word_finder/     el programa
     search.py            la búsqueda, común a la consola y a la ventana
     report.py            el informe y la exportación a TXT y CSV
     cli.py               el programa de línea de comandos
-    gui.py               la interfaz gráfica (tkinter)
+    gui/                 la interfaz gráfica (tkinter): app, worker,
+                         settings, hidpi, widgets
     _argparse_es.py      los mensajes de argparse, en español
 tests/                   las pruebas (pytest)
 packaging/               la receta de PyInstaller y sus dos lanzadores
@@ -193,7 +194,7 @@ Con `--detailed` se obtiene en cambio el informe extenso, con el recuento de
 cada término y una página por renglón:
 
 ```
-«amor»: 7 apariciones en 3 páginas
+“amor”: 7 apariciones en 3 páginas
     i
     1 ×4
     4 ×2
@@ -255,7 +256,7 @@ Algunos patrones útiles para trabajo filológico:
 |---|---|
 | `re:\bMarcolph\w*` | todas las formas flexivas de un nombre propio |
 | `re:(?:im)?possibil\w+` | una familia léxica con prefijo opcional |
-| `re:\d{1,2}[.,]\s*\d+` | referencias del tipo «12, 34» |
+| `re:\d{1,2}[.,]\s*\d+` | referencias del tipo “12, 34” |
 | `re:[A-Z]{2,}` | versalitas y siglas transcritas en mayúsculas |
 | `re:qu[oa]d\s+\w+` | una colocación sintáctica |
 
@@ -274,7 +275,7 @@ Si una expresión está mal formada, el programa termina con un mensaje claro
 en vez de un volcado de pila:
 
 ```
-error: expresión regular mal formada «amor(»: missing ), unterminated subpattern at position 4
+error: expresión regular mal formada “amor(”: missing ), unterminated subpattern at position 4
 ```
 
 La segunda mitad de ese mensaje procede del módulo `re` de Python y viene
@@ -297,7 +298,7 @@ siempre en inglés; no está en mi mano traducirla.
 | `--detailed` | informe extenso en vez de la lista compacta |
 | `--context` | muestra un fragmento de cada aparición (implica `--detailed`) |
 | `--context-width N` | anchura del fragmento (60 caracteres por omisión) |
-| `--sort` | ordena la lista alfabéticamente |
+| `--sort` | ordena los términos alfabéticamente (en la lista y en el informe detallado) |
 | `--txt ARCHIVO` | exporta la lista alfabetizada a un archivo de texto |
 | `--csv ARCHIVO` | escribe además los resultados en un CSV |
 
@@ -352,7 +353,7 @@ pdf-word-finder libro.pdf amor --context --context-width 80
 ```
 
 ```
-«amor»: 2 apariciones en 2 páginas
+“amor”: 2 apariciones en 2 páginas
     i
         …Prefacio: el amor cortés y la philología medieval…
     1
@@ -382,9 +383,9 @@ virtus 4
 ```
 
 La ordenación sigue el alfabeto español: prescinde de tildes y de mayúsculas
-—«ámbito», «Ámbito» y «ambito» van al mismo sitio— pero **conserva la eñe
-como letra propia**, después de la ene, de modo que «leña» va detrás de
-«lengua» y no confundida entre las enes. La *ch* y la *ll* se ordenan como
+—“ámbito”, “Ámbito” y “ambito” van al mismo sitio— pero **conserva la eñe
+como letra propia**, después de la ene, de modo que “leña” va detrás de
+“lengua” y no confundida entre las enes. La *ch* y la *ll* se ordenan como
 c+h y l+l, según la reforma académica de 1994. No depende de la
 configuración regional del sistema, así que el resultado es idéntico en
 cualquier máquina.
@@ -439,8 +440,8 @@ página).
 Conviene además recordar que la extracción de texto de un PDF nunca es
 perfecta. Las tipografías sin incrustar, las codificaciones antiguas y los
 juegos de caracteres de latín medieval producen a veces sustituciones
-silenciosas. Cuando un término que se sabe presente aparece como «sin
-apariciones», vale la pena buscar un fragmento más corto con `--substring`
+silenciosas. Cuando un término que se sabe presente aparece como “sin
+apariciones”, vale la pena buscar un fragmento más corto con `--substring`
 antes de dar por buena la ausencia.
 
 ---
@@ -469,39 +470,109 @@ en el visor si hay que cotejarlo.
 
 ## 10. Interfaz gráfica
 
-La orden `pdf-word-finder-gui` abre una ventana sencilla para quien
-prefiera no pasar por la consola, o para búsquedas ocasionales en las que no
-vale la pena recordar las opciones.
+La orden `pdf-word-finder-gui` abre una ventana para quien prefiera no pasar
+por la consola, o para búsquedas ocasionales en las que no vale la pena
+recordar las opciones. Se le puede dar el PDF (y una lista de términos) al
+abrirla:
 
 ```bash
 pdf-word-finder-gui
+pdf-word-finder-gui libro.pdf --words-file onomastico.txt
 python -m pdf_word_finder.gui      # sin instalar, desde la carpeta src/
 ```
 
 No duplica ni una línea de la lógica de búsqueda: **la ventana y la línea de
-comandos son dos módulos del mismo paquete** (`gui.py` y `cli.py`) y llaman a
-las mismas funciones: `search()` para buscar, `build_report()` para componer
+comandos son dos partes del mismo paquete** (`gui/` y `cli.py`) y llaman a
+las mismas funciones: `search()` para buscar, `report_lines()` para componer
 el informe, `write_txt()` y `write_csv()` para exportar. Cualquier corrección
 que se haga en la extracción del texto, en la normalización o en la
-construcción de patrones se refleja en las dos sin tocarlas. No pueden
-desincronizarse.
+construcción de patrones se refleja en las dos sin tocarlas.
 
-La ventana ofrece lo mismo que la línea de comandos: selector de archivo,
-recuadro para escribir los términos (uno por renglón, con `re:` y `#` igual
-que en un archivo de lista), casillas para todas las opciones, resultados en
-tipografía monoespaciada, casilla para pasar del informe de lista al
-detallado, y botones para guardar la lista alfabetizada en TXT, exportar el
-CSV o copiar el informe al portapapeles. El botón «Cargar lista…» permite
-volcar un archivo de términos ya preparado.
+### La ventana
 
-Apartado a la derecha, el botón **«Acerca de…»** abre una ventana con la
-versión, la autoría, un resumen de la licencia y un apartado de datos
-técnicos: versión de Python y de Tcl/Tk, versión de pypdf, si PyMuPDF está
-instalado —y por tanto cuál de los dos está extrayendo el texto—, si el
-programa corre desde el código fuente o como ejecutable autónomo, y el
-sistema operativo. Un botón copia todo eso al portapapeles. No es adorno:
-cuando alguien reporte que «no encuentra una palabra que sí está», lo
-primero que hay que saber es con qué extractor se leyó el PDF.
+A la izquierda, lo que se busca; a la derecha, lo encontrado. La línea que
+los separa se puede mover.
+
+- **Arriba, el PDF**, con “Abrir…” o escribiendo la ruta. Apenas se elige, la
+  ventana dice cuántas páginas tiene y cómo es su numeración impresa
+  (“7 páginas · numeración impresa: i–ii, 1–5”), o que no la tiene y se
+  usará la secuencial. Así se sabe antes de buscar si los números del
+  informe serán los del libro.
+- **Los términos**, uno por renglón, con `re:` y `#` igual que en un archivo
+  de lista; debajo, cuántos hay, y “Cargar lista…”, que añade los de un
+  archivo. F1 explica cómo escribirlos.
+- **Las opciones de búsqueda**, cada una con una ayuda que aparece al
+  dejar el ratón encima. Si ya hay resultados, cambiar una de ellas vuelve a
+  buscar sola, sin releer el PDF.
+- **Las opciones del informe**, encima de los resultados: lista, detallado o
+  con contexto (y cuántos caracteres a cada lado), orden alfabético, página
+  secuencial. Estas no vuelven a buscar: el informe se vuelve a componer al
+  instante con el último resultado.
+- **Los resultados**, con el término en negrita y, en el informe con
+  contexto, cada aparición resaltada dentro de su fragmento. Las
+  advertencias (páginas sin texto, términos sin apariciones, PDF sin
+  numeración impresa) van en una franja amarilla aparte, y debajo, un
+  resumen: “9 apariciones en 5 de 7 páginas · 3 de 4 términos encontrados”.
+  Si después se cambian los términos o el PDF, el resumen lo advierte.
+- **Copiar, Guardar TXT… y Exportar CSV…**, junto a las opciones del
+  informe. “Copiar” copia el informe tal como se ve, sin las advertencias.
+
+Mientras busca, una barra cuenta las páginas leídas y “Cancelar” (o Esc)
+detiene la búsqueda. Si falta el PDF o los términos, la barra de estado lo
+dice y lleva el cursor adonde hay que completarlo; los errores (un PDF
+dañado, una expresión mal formada) se dicen en un cuadro de diálogo, y el
+de un PDF que no se puede abrir, ya junto a la ruta.
+
+Atajos de teclado (Cmd en lugar de Ctrl en macOS):
+
+| Tecla | Acción |
+|---|---|
+| Ctrl+Intro, F5 | Buscar |
+| Esc | Cancelar la búsqueda |
+| Ctrl+O | Abrir un PDF |
+| Ctrl+L | Cargar una lista de términos |
+| Ctrl+S | Guardar la lista (TXT) |
+| Ctrl+Mayús+S | Exportar los resultados (CSV) |
+| Ctrl+Mayús+C | Copiar el informe |
+| F1 | Cómo escribir los términos |
+| Ctrl+Q | Salir |
+
+**Ayuda → Acerca de** muestra la versión, la autoría, un resumen de la
+licencia y los datos técnicos: versión de Python y de Tcl/Tk, versión de
+pypdf, si PyMuPDF está instalado —y por tanto cuál de los dos está
+extrayendo el texto—, si el programa corre desde el código fuente o como
+ejecutable autónomo, y el sistema operativo. Un botón copia todo eso al
+portapapeles. No es adorno: cuando alguien reporte que “no encuentra una
+palabra que sí está”, lo primero que hay que saber es con qué extractor se
+leyó el PDF.
+
+### Lo que recuerda
+
+Al cerrarla, la ventana guarda las opciones, el tamaño y la última carpeta
+usada, y los recupera la vez siguiente. Los guarda en `settings.json`, en:
+
+- Linux: `~/.config/pdf-word-finder/` (o `$XDG_CONFIG_HOME/pdf-word-finder/`);
+- Windows: `%APPDATA%\pdf-word-finder\`;
+- macOS: `~/Library/Application Support/pdf-word-finder/`.
+
+Borrar ese archivo devuelve los valores de fábrica. Si está dañado, la
+ventana lo pasa por alto y abre con los de fábrica.
+
+### Pantallas de alta resolución
+
+En una pantalla HiDPI (de escala 2, por ejemplo) la ventana se ve igual que
+en una corriente, solo que más nítida: todos los tamaños que se dan en
+píxeles (márgenes, anchos, la ventana misma) se multiplican por la escala
+de la pantalla, y las fuentes se corrigen cuando fontconfig las dibuja a
+otra resolución que la de la pantalla (un `fonts.conf` que fije `dpi` en 96,
+por ejemplo). Las pruebas lo comprueban: en una pantalla virtual de 192 dpi
+la ventana mide el doble que en una de 96, letras incluidas.
+
+Hace falta un Tk con fuentes escalables (Xft), como el de Python del sistema.
+El Python que descarga `uv` trae un Tk sin Xft, con fuentes de mapa de bits
+que en una pantalla HiDPI salen diminutas; por eso `pyproject.toml` le pide
+a `uv` el Python del sistema, y la ventana avisa en la consola si le toca un
+Tk así.
 
 Solo requiere **tkinter**, que viene con Python. Si en Linux faltara:
 
@@ -510,8 +581,12 @@ sudo apt install python3-tk          # Debian, Ubuntu
 sudo dnf install python3-tkinter     # Fedora
 ```
 
-Tres decisiones internas que conviene conocer, por si alguna vez retoca el
-código:
+### Por dentro
+
+El subpaquete `gui/` tiene cinco módulos: `app` (la ventana), `worker` (la
+lectura y la búsqueda, en segundo plano), `settings` (los ajustes que se
+recuerdan), `hidpi` (la escala de la pantalla y de las fuentes) y `widgets`
+(la ayuda emergente y el cuadro de texto con barras).
 
 **Los errores no cierran la ventana.** Las funciones del paquete no terminan
 el programa cuando el PDF no se puede abrir o una expresión regular está mal
@@ -521,14 +596,22 @@ ventana, en un cuadro de diálogo con el mismo mensaje.
 
 **La búsqueda corre en un hilo aparte.** Extraer el texto de un libro entero
 toma varios segundos, y hacerlo en el hilo principal congelaría la ventana.
-El resultado vuelve por una cola, que el hilo principal revisa cada décima
-de segundo, porque tkinter no admite que otro hilo toque los controles.
-El formato del informe, además, lo compone `report.py` y no la interfaz, de
-modo que tampoco ahí puede haber dos versiones que diverjan; lo único que
-cambia es que en la ventana las advertencias se muestran junto a los
-resultados, mientras que en la consola van al canal de error.
-Además, el texto extraído queda en memoria: cambiar una casilla y volver a
-buscar no relee el PDF.
+El progreso y el resultado vuelven por una cola, que el hilo principal
+revisa cada 50 milisegundos, porque tkinter no admite que otro hilo toque
+los controles. Para cancelar, el hilo comprueba una señal después de cada
+página.
+
+**El texto extraído queda en memoria**, junto con la fecha de modificación
+del archivo: volver a buscar en el mismo PDF no lo relee, salvo que haya
+cambiado. Por eso la ventana pide siempre los fragmentos de contexto, aunque
+no los muestre: pasar al informe con contexto no obliga a buscar de nuevo.
+
+**El informe lo compone `report.py`**, no la ventana: `report_lines()`
+devuelve los renglones con su clase (encabezado, página, fragmento…) y la
+ventana solo les da estilo. Lo que ve la ventana y lo que imprime la consola
+es, por eso, el mismo texto; la única diferencia es que en la ventana las
+advertencias van en su franja, mientras que en la consola van al canal de
+error.
 
 ---
 
@@ -592,7 +675,7 @@ El segundo precio es peor: descomprimirse solo en una carpeta temporal y
 ejecutar código desde allí es, estructuralmente, lo que hace cierto programa
 malicioso, y algunos antivirus lo tratan como tal. El modo carpeta no hace
 nada de eso y levanta muchas menos sospechas. Si un colega reporta que
-Windows «no puede acceder al archivo» —mensaje engañoso con el que Defender
+Windows “no puede acceder al archivo” —mensaje engañoso con el que Defender
 suele anunciar que ha bloqueado algo—, el modo carpeta es la primera
 respuesta.
 
@@ -667,9 +750,9 @@ Tres cosas que conviene tener presentes:
 
 Hay dos caminos.
 
-Por la web: pestaña «Releases» → «Draft a new release» → «Choose a tag»
+Por la web: pestaña “Releases” → “Draft a new release” → “Choose a tag”
 (puede crearla ahí mismo) → arrastrar los archivos de `build/release/` a la zona de
-adjuntos → «Publish release».
+adjuntos → “Publish release”.
 
 Por consola, con la herramienta oficial `gh`:
 
@@ -689,7 +772,7 @@ delante.
 
 Los ejecutables van sin firma digital, y los dos sistemas lo notan. En macOS,
 Gatekeeper se negará a abrir la aplicación: la salida es hacer clic derecho
-sobre ella y elegir «Abrir», que ofrece una excepción por única vez. En
+sobre ella y elegir “Abrir”, que ofrece una excepción por única vez. En
 Linux no hay obstáculo; basta `chmod +x`. Windows merece apartado aparte.
 
 #### En Windows 11
@@ -701,7 +784,7 @@ archivo está dañado y lo borra.
 **1. Desbloquear el archivo.** Windows marca todo lo que llega de internet
 con un distintivo invisible, y es ese distintivo —no el programa— lo que
 dispara la advertencia. Clic derecho → Propiedades → abajo del todo, casilla
-**«Desbloquear»** → Aceptar.
+**“Desbloquear”** → Aceptar.
 
 Si lo que recibió es un `.zip`, conviene desbloquearlo **antes** de
 descomprimirlo: así se limpia todo su contenido de una vez y no hay que
@@ -712,10 +795,10 @@ Hecho esto, lo corriente es que el aviso del punto siguiente ya no aparezca:
 desbloquear es justamente quitarle a Windows el motivo para desconfiar. El
 punto 2 queda por si acaso.
 
-**2. Al ejecutarlo aparecerá una pantalla azul** que dice «Windows protegió
-su PC». No es un error ni un virus: es el aviso de editor desconocido. Se
-pulsa **«Más información»** —y solo entonces aparece el botón—
-**«Ejecutar de todas formas»**.
+**2. Al ejecutarlo aparecerá una pantalla azul** que dice “Windows protegió
+su PC”. No es un error ni un virus: es el aviso de editor desconocido. Se
+pulsa **“Más información”** —y solo entonces aparece el botón—
+**“Ejecutar de todas formas”**.
 
 Con eso basta la primera vez; después abre sin preguntar nada.
 
@@ -731,7 +814,7 @@ Windows 11:
 
 * **Smart App Control.** Es una protección que viene activa en algunas
   instalaciones limpias de Windows 11 y bloquea sin apelación todo programa
-  sin firmar: no ofrece un «ejecutar de todas formas». Se comprueba en
+  sin firmar: no ofrece un “ejecutar de todas formas”. Se comprueba en
   Seguridad de Windows → Control de aplicaciones y explorador. Desactivarlo
   es **irreversible** —no puede volver a encenderse sin reinstalar el
   sistema—, de modo que no es algo que convenga pedirle a nadie. Si el
@@ -754,7 +837,7 @@ verán quienes lo reciban por internet.
 > **Conviene distribuirlo dentro de un `.zip` y no como `.exe` suelto.** No
 > es por comodidad: un `.exe` desnudo tropieza además con obstáculos previos
 > a Windows. Chrome y Edge lo señalan en la barra de descargas y exigen un
-> «Conservar de todos modos» adicional, y la mayoría de los correos
+> “Conservar de todos modos” adicional, y la mayoría de los correos
 > —Outlook y Gmail entre ellos— rechazan de plano los adjuntos ejecutables,
 > a veces sin avisar al remitente. Comprimido no ocurre ninguna de las dos
 > cosas. Por eso `scripts/construir.py` empaqueta antes de publicar.
@@ -770,7 +853,7 @@ programa malicioso.
 Dos paliativos gratuitos:
 
 * **Construir en modo carpeta**, que es lo que la receta hace por omisión
-  precisamente por esto. Véase «Carpeta o archivo único», más arriba.
+  precisamente por esto. Véase “Carpeta o archivo único”, más arriba.
 
 * **Reportar el falso positivo.** Microsoft y los demás fabricantes tienen
   formularios para ello y suelen corregirlo en días.
@@ -778,8 +861,8 @@ Dos paliativos gratuitos:
 ### Para colegas en Windows: el camino sin ejecutable
 
 Windows Defender bloquea con cierta frecuencia los ejecutables hechos con
-PyInstaller, y el mensaje con que lo hace —«Windows no puede acceder al
-archivo especificado»— parece un problema de permisos y no lo es. Reportar el
+PyInstaller, y el mensaje con que lo hace —“Windows no puede acceder al
+archivo especificado”— parece un problema de permisos y no lo es. Reportar el
 falso positivo a Microsoft lo corrige para todo el mundo en unos días, pero
 entretanto sus colegas no pueden abrir el programa, y en equipos
 administrados por la universidad puede que no se corrija nunca.
@@ -823,7 +906,7 @@ Si algo falla —falta `tkinter`, o pip no puede salir a la red por el
 proxy— lo dice en castellano y explica qué hacer, en vez de cerrarse sin
 más.
 
-Tres detalles de ese archivo que conviene no «arreglar»:
+Tres detalles de ese archivo que conviene no “arreglar”:
 
 * **Está escrito sin tildes.** La consola de Windows no usa UTF-8 por
   omisión y los acentos saldrían ilegibles. Es fealdad deliberada.
@@ -836,7 +919,7 @@ Tres detalles de ese archivo que conviene no «arreglar»:
 
 Sobre la versión de Python que instala: `winget` identifica cada serie por
 separado —`Python.Python.3.14`, `Python.Python.3.15`…— y no existe un
-identificador genérico que signifique «la más reciente». El lanzador las
+identificador genérico que signifique “la más reciente”. El lanzador las
 prueba de mayor a menor y se queda con la primera que encuentre en el
 catálogo, de modo que instala la más nueva disponible sin necesidad de
 mantenimiento. La lista va de 3.19 a 3.14, la mínima que admite el
@@ -864,7 +947,7 @@ de que un `.bat` recién bajado se bloquee al hacerle doble clic en el
 Explorador aunque funcione perfectamente desde la terminal—.
 
 > Si prefiere no ejecutar nada: clic derecho sobre `pdf-word-finder.bat` →
-> «Mostrar más opciones» → «Crear acceso directo», y arrastre el resultado a
+> “Mostrar más opciones” → “Crear acceso directo”, y arrastre el resultado a
 > la carpeta de arriba. El efecto es el mismo, salvo que el acceso apuntará
 > al `.bat` y heredará su bloqueo si lo tuviera.
 
@@ -927,7 +1010,7 @@ de la del programa, de modo que puede llamarse desde un gancho de git.
 
 Los patrones del guion están anclados a su contexto —`**Versión X**`,
 `git tag -a X`, `pdf-word-finder X — ©`…— y no sustituyen cifras sueltas. Es
-deliberado: un «1.2» perdido en cualquier renglón podría ser otra cosa, y
+deliberado: un “1.2” perdido en cualquier renglón podría ser otra cosa, y
 estropearlo sería difícil de advertir. Si añade al README una mención nueva
 de la versión con otra forma, conviene añadir también su patrón al guion.
 
@@ -948,7 +1031,7 @@ usar, estudiar, copiar, modificar y distribuir el programa, incluso a cambio
 de dinero, con la condición de que lo que distribuya —el programa tal cual o
 una versión modificada— vaya bajo la misma licencia, conserve los avisos de
 copyright y de licencia, y se entregue acompañado de su código fuente (o de
-una oferta para obtenerlo). El programa se entrega «tal cual», sin garantía
+una oferta para obtenerlo). El programa se entrega “tal cual”, sin garantía
 de ninguna clase.
 
 Al distribuir el código conviene distribuir el proyecto entero, o al menos

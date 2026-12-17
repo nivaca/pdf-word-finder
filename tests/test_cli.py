@@ -29,7 +29,7 @@ def test_words_file_sort_and_exports(capsys, labelled_pdf, tmp_path):
 def test_context_implies_detailed(capsys, labelled_pdf):
     out = run(capsys, labelled_pdf, "amor", "--context", "--context-width",
               "5")
-    assert out.out.startswith("«amor»: 3 apariciones en 3 páginas\n    i\n")
+    assert out.out.startswith("“amor”: 3 apariciones en 3 páginas\n    i\n")
 
 
 @pytest.mark.parametrize("args, message", [

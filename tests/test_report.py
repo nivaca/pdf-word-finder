@@ -46,9 +46,9 @@ def test_detailed_report(labelled_pdf):
     r = result_for(labelled_pdf, ["virtus", "zzz"], context_width=5)
     report, notes = build_report(r, detailed=True)
     lines = report.splitlines()
-    assert lines[0] == "«virtus»: 2 apariciones en 2 páginas"
+    assert lines[0] == "“virtus”: 2 apariciones en 2 páginas"
     assert lines[1] == "    1"
-    assert "«zzz»: sin apariciones" in report
+    assert "“zzz”: sin apariciones" in report
     assert "sin apariciones" not in notes
 
 
@@ -64,3 +64,41 @@ def test_write_txt_and_csv(labelled_pdf, tmp_path):
     assert rows[0][0] == "termino"
     assert rows[1] == ["amor", "1", "i", "1", ""]
     assert rows[-1] == ["virtu(s|tem|tis)", "7", "5", "3", ""]
+
+
+def test_report_lines_kinds(labelled_pdf):
+    from pdf_word_finder import report_lines
+
+    r = result_for(labelled_pdf, ["re:virtu(s|tem)", "zzz"], context_width=5)
+    lines = report_lines(r, detailed=True)
+    assert [line.kind for line in lines] == [
+        "heading", "page", "snippet", "page", "snippet", "snippet",
+        "blank", "missing"]
+    heading = lines[0]
+    # head: the quoted term, for the window to set it in bold
+    assert heading.text[:heading.head] == "“virtu(s|tem)”"
+    assert heading.term == "re:virtu(s|tem)"
+    # Sin contexto, los mismos renglones menos los fragmentos
+    plain = report_lines(r, detailed=True, context=False)
+    assert [line for line in lines if line.kind != "snippet"] == plain
+    entry = report_lines(r)[0]
+    assert (entry.kind, entry.text[:entry.head]) == ("entry", "virtu(s|tem)")
+
+
+def test_detailed_report_alphabetical(labelled_pdf):
+    r = result_for(labelled_pdf, ["virtus", "amor"])
+    report, _ = build_report(r, detailed=True, alphabetical=True)
+    headings = [l for l in report.splitlines() if l.startswith("“")]
+    assert headings[0].startswith("“amor”") and \
+        headings[1].startswith("“virtus”")
+
+
+def test_legend_only_with_labels_and_logical(labelled_pdf, plain_pdf):
+    from pdf_word_finder.report import LEGEND
+
+    report, _ = build_report(result_for(labelled_pdf, ["amor"]),
+                             detailed=True, show_logical=True)
+    assert report.endswith(LEGEND)
+    report, _ = build_report(result_for(plain_pdf, ["amor"]),
+                             detailed=True, show_logical=True)
+    assert LEGEND not in report

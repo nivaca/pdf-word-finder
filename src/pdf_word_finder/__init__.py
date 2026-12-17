@@ -14,7 +14,7 @@ El paquete se divide así:
     search       la búsqueda: términos × páginas -> apariciones
     report       el informe (lista o detallado) y la exportación TXT y CSV
     cli          el programa de línea de comandos
-    gui          la interfaz gráfica (tkinter)
+    gui          la interfaz gráfica (tkinter), un subpaquete
 """
 
 import sys
@@ -32,14 +32,17 @@ __email__ = "nicolasvaughan@proton.me"
 __copyright__ = "© Nicolás Vaughan 2026"
 __license__ = "GPL-3.0-or-later"
 
-from .extraction import Document, PdfError, extract_pages, load_pymupdf
+from .extraction import (Document, PdfError, describe_labels, extract_pages,
+                         load_pymupdf, page_count)
 from .patterns import PatternError, build_pattern, display_term
-from .report import build_report, index_lines, write_csv, write_txt
+from .report import (Line, build_report, index_lines, report_lines,
+                     report_notes, write_csv, write_txt)
 from .search import Hit, Options, Result, read_terms, search
 
 __all__ = [
-    "Document", "Hit", "Options", "PatternError", "PdfError", "Result",
-    "build_pattern", "build_report", "display_term", "extract_pages",
-    "index_lines", "load_pymupdf", "read_terms", "search", "write_csv",
-    "write_txt",
+    "Document", "Hit", "Line", "Options", "PatternError", "PdfError",
+    "Result", "build_pattern", "build_report", "describe_labels",
+    "display_term", "extract_pages", "index_lines", "load_pymupdf",
+    "page_count", "read_terms", "report_lines", "report_notes", "search",
+    "write_csv", "write_txt",
 ]

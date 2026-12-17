@@ -66,3 +66,49 @@ def test_search_ignore_accents(labelled_pdf):
 def test_read_terms():
     lines = ["amor\n", "# comentario\n", "  virtus  # latín\n", "\n"]
     assert read_terms(lines) == ["amor", "virtus"]
+
+
+def test_page_count_is_quick_and_right(labelled_pdf, plain_pdf):
+    from pdf_word_finder import page_count
+
+    assert page_count(labelled_pdf) == (
+        7, ["i", "ii", "1", "2", "3", "4", "5"], True)
+    n, _, has_labels = page_count(plain_pdf)
+    assert (n, has_labels) == (7, False)
+
+
+def test_extract_progress_and_cancel(labelled_pdf):
+    seen = []
+    extract_pages(labelled_pdf, lambda d, t: seen.append((d, t)))
+    assert seen == [(i, 7) for i in range(1, 8)]
+
+    class Stop(Exception):
+        pass
+
+    def stop_at_three(done, total):
+        if done == 3:
+            raise Stop
+
+    # The progress function's exception comes out as it is
+    with pytest.raises(Stop):
+        extract_pages(labelled_pdf, stop_at_three)
+
+
+@pytest.mark.parametrize("labels, summary", [
+    (["i", "ii", "iii", "1", "2", "3"], "i–iii, 1–3"),
+    (["C-1", "C-2", "1", "2"], "C-1, C-2, 1–2"),
+    (["xii", "1", "2", "Lám. IV", "3", "4"], "xii, 1–2, Lám. IV, 3–4"),
+    (["I", "II", "1", "1", "2"], "I–II, 1, 1–2"),
+    ([], ""),
+])
+def test_describe_labels(labels, summary):
+    from pdf_word_finder import describe_labels
+
+    assert describe_labels(labels) == summary
+
+
+def test_describe_labels_limit():
+    from pdf_word_finder import describe_labels
+
+    labels = ["A", "B", "C", "D"]
+    assert describe_labels(labels, limit=2) == "A, B, y 2 tramos más"
