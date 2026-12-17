@@ -11,10 +11,10 @@ import os
 import shutil
 import subprocess
 import sys
-import tarfile
 import tempfile
 import threading
 import unittest
+import zipfile
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -215,12 +215,25 @@ class ZenodoTest(unittest.TestCase):
 
     def test_collect_the_tagged_tree_signed(self):
         names = [p.name for p in self.tool.collect(None, packages=False)]
-        self.assertEqual(names, ["demo-1.0-source.tar.gz", "demo-1.0-source.tar.gz.asc", "SHA256SUMS",
+        self.assertEqual(names, ["demo-1.0-source.zip", "demo-1.0-source.zip.asc", "SHA256SUMS",
                                  "SHA256SUMS.asc", "RPM-GPG-KEY-demo"])
-        with tarfile.open(self.tool.OUT / "demo-1.0-source.tar.gz") as tar:
-            self.assertEqual(tar.extractfile("demo-1.0/README.md").read(), b"demo\n")
+        with zipfile.ZipFile(self.tool.OUT / "demo-1.0-source.zip") as archive:
+            self.assertEqual(archive.read("demo-1.0/README.md"), b"demo\n")
         version, _files = self.tool.check_deposit()
         self.assertEqual(version, "1.0")
+
+    def test_an_older_deposit_with_a_tar_gz(self):
+        """A deposit collected before the .zip, with its source as a .tar.gz, still checks and goes first."""
+        self.tool.collect(None, packages=False)
+        out = self.tool.OUT
+        (out / "demo-1.0-source.zip").rename(out / "demo-1.0-source.tar.gz")
+        (out / "demo-1.0-source.zip.asc").rename(out / "demo-1.0-source.tar.gz.asc")
+        sums = out / "SHA256SUMS"
+        sums.write_text(sums.read_text().replace("demo-1.0-source.zip", "demo-1.0-source.tar.gz"))
+        (out / "SHA256SUMS.asc").unlink()
+        self.tool.sign(sums, self.fpr)
+        version, files = self.tool.check_deposit()
+        self.assertEqual((version, files[0].name), ("1.0", "demo-1.0-source.tar.gz"))
 
     def test_the_signing_key_is_that_of_the_public_key(self):
         """Without $SIGNING_KEY, the key that signs is the one of the published public key, by its fingerprint."""
@@ -233,7 +246,7 @@ class ZenodoTest(unittest.TestCase):
         """The public key as GPG-KEY-NAME.asc at the top of the repository, as in the Android apps."""
         (self.root / "packaging" / "RPM-GPG-KEY-demo").rename(self.root / "GPG-KEY-demo-app.asc")
         names = [p.name for p in self.tool.collect(None, packages=False)]
-        self.assertEqual(names, ["demo-app-1.0-source.tar.gz", "demo-app-1.0-source.tar.gz.asc", "SHA256SUMS",
+        self.assertEqual(names, ["demo-app-1.0-source.zip", "demo-app-1.0-source.zip.asc", "SHA256SUMS",
                                  "SHA256SUMS.asc", "GPG-KEY-demo-app.asc"])
         version, _files = self.tool.check_deposit()
         self.assertEqual(version, "1.0")
@@ -245,7 +258,7 @@ class ZenodoTest(unittest.TestCase):
             self.assertIn(name, names)
             self.assertIn(f"{name}.asc", names)  # (the .deb's, made now; the RPM's, from build/rpm/)
         sums = self.tool.read_sums(self.tool.OUT / "SHA256SUMS")
-        self.assertEqual(set(sums), set(files) | {"demo-1.0-source.tar.gz"})
+        self.assertEqual(set(sums), set(files) | {"demo-1.0-source.zip"})
         self.tool.check_deposit()
 
     def test_a_changed_package_stops_collect(self):
@@ -270,7 +283,7 @@ class ZenodoTest(unittest.TestCase):
 
     def test_a_change_after_collect_is_found(self):
         self.tool.collect(None, packages=False)
-        with (self.tool.OUT / "demo-1.0-source.tar.gz").open("ab") as f:
+        with (self.tool.OUT / "demo-1.0-source.zip").open("ab") as f:
             f.write(b"x")
         with self.assertRaisesRegex(self.tool.Failed, "changed after collect"):
             self.tool.check_deposit()
@@ -315,7 +328,7 @@ class ZenodoTest(unittest.TestCase):
         self.assertFalse(state["published"])
         uploaded = state["uploaded"][draft["id"]]
         self.assertEqual(set(uploaded), {p.name for p in self.tool.deposit_files()})
-        self.assertEqual(uploaded["demo-1.0-source.tar.gz"], (self.tool.OUT / "demo-1.0-source.tar.gz").read_bytes())
+        self.assertEqual(uploaded["demo-1.0-source.zip"], (self.tool.OUT / "demo-1.0-source.zip").read_bytes())
         self.assertEqual(draft["metadata"]["version"], "1.0")
         record = draft["record"]
         self.assertEqual(record["metadata"]["languages"], [{"id": "eng"}, {"id": "spa"}])

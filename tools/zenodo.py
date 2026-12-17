@@ -7,7 +7,7 @@
 
 collect reúne en build/zenodo/ lo que se deposita de la versión (la última etiqueta, o --tag):
 
-- NOMBRE-VERSIÓN-source.tar.gz, el árbol completo de la etiqueta (git archive), con pruebas, documentos y
+- NOMBRE-VERSIÓN-source.zip, el árbol completo de la etiqueta (git archive), con pruebas, documentos y
   empaquetado, que es lo que se preserva;
 - con --packages, además los archivos publicados con la versión, los de build/release/SHA256SUMS (rueda, AppImage,
   RPM...), cada uno con la firma que ya tenía;
@@ -235,6 +235,10 @@ def link_or_copy(source: Path, target: Path) -> None:
         shutil.copy2(source, target)
 
 
+# El código fuente del depósito: un .zip; el .tar.gz, el de los depósitos de antes, se reconoce aún
+SOURCES = ("-source.zip", "-source.tar.gz")
+
+
 def collect(tag: str | None, packages: bool, out: Path = OUT) -> list[Path]:
     """Fill OUT with the deposit of TAG (the last tag if None); the files in it, in the order they upload."""
     tag = tag or git("describe", "--tags", "--abbrev=0")
@@ -245,8 +249,8 @@ def collect(tag: str | None, packages: bool, out: Path = OUT) -> list[Path]:
         shutil.rmtree(out)
     out.mkdir(parents=True)
     try:
-        source = out / f"{name}-{version}-source.tar.gz"
-        git("archive", "--format=tar.gz", f"--prefix={name}-{version}/", "--output", str(source), tag)
+        source = out / f"{name}-{version}-source.zip"
+        git("archive", "--format=zip", f"--prefix={name}-{version}/", "--output", str(source), tag)
         files, to_sign = [source], [source]
         if packages:
             for path, asc in released_files(version):
@@ -282,7 +286,7 @@ def deposit_files(out: Path = OUT) -> list[Path]:
 
     def kind(p: Path) -> str:
         base = p.name.removesuffix(".asc")
-        if base.endswith("-source.tar.gz"):
+        if base.endswith(SOURCES):
             return "source"
         if base == "SHA256SUMS":
             return "sums"
@@ -310,10 +314,10 @@ def check_deposit(out: Path = OUT) -> tuple[str, list[Path]]:
     failed = unverified([out / n for n in sums] + [sums_file], key)
     if failed:
         raise Failed("these don't verify with the published key:\n  " + "\n  ".join(failed))
-    sources = [n for n in sums if n.endswith("-source.tar.gz")]
+    sources = [n for n in sums if n.endswith(SOURCES)]
     if len(sources) != 1:
         raise Failed("build/zenodo/ has no source archive")
-    version = sources[0].removeprefix(f"{project_name()}-").removesuffix("-source.tar.gz")
+    version = sources[0].removeprefix(f"{project_name()}-").removesuffix(".zip").removesuffix(".tar.gz").removesuffix("-source")
     return version, deposit_files(out)
 
 

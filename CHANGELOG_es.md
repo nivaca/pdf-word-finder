@@ -8,6 +8,11 @@ El programa y su README están en español; hay un README en inglés,
 
 ## Sin publicar
 
+- El depósito de Zenodo lleva el código de la etiqueta en un `.zip`
+  (`pdf-word-finder-VERSIÓN-source.zip`, hecho con `git archive`), con su
+  firma, un `SHA256SUMS` firmado y la clave pública; antes era un `.tar.gz`.
+  `tools/zenodo.py` sigue aceptando un depósito con `.tar.gz`, como los
+  borradores de antes.
 - Cada versión se deposita también en Zenodo, con un DOI: `tools/zenodo.py`
   (el de py-abbr, con sus pruebas) y `.zenodo.json`. La 1.7 ya está, con el
   DOI de concepto

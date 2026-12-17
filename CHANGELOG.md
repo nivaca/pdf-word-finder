@@ -7,6 +7,11 @@ README are in Spanish; an English README is in `README_en.md`.
 
 ## Unreleased
 
+- The Zenodo deposit holds the source of the tag as a `.zip`
+  (`pdf-word-finder-VERSION-source.zip`, made by `git archive`), with its
+  signature, a signed `SHA256SUMS` and the public key; before, it was a
+  `.tar.gz`. `tools/zenodo.py` still takes a deposit with a `.tar.gz`, as
+  older drafts have.
 - Every release is also deposited on Zenodo, with a DOI:
   `tools/zenodo.py` (from py-abbr, with its tests) and `.zenodo.json`. 1.7
   is there, under the concept DOI
