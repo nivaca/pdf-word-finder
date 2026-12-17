@@ -26,7 +26,7 @@ if sys.version_info < (3, 14):
     sys.exit("pdf-word-finder necesita Python 3.14 o posterior; este es "
              "Python %d.%d." % sys.version_info[:2])
 
-__version__ = "1.6"
+__version__ = "1.7"
 __author__ = "Nicolás Vaughan"
 __email__ = "nicolasvaughan@proton.me"
 __copyright__ = "© Nicolás Vaughan 2026"

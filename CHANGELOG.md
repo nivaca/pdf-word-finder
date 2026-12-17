@@ -2,10 +2,10 @@
 
 All notable changes to pdf-word-finder. The releases are on
 [GitHub](https://github.com/nivaca/pdf-word-finder/releases) (1.1, 1.4, 1.5
-and 1.6 have release pages; 1.2 to 1.23 are only tags). The program and its
+1.6 and 1.7 have release pages; 1.2 to 1.23 are only tags). The program and its
 README are in Spanish; an English README is in `README_en.md`.
 
-## Unreleased
+## 1.7 — 2026-12-17
 
 ### Changed
 
@@ -42,6 +42,9 @@ README are in Spanish; an English README is in `README_en.md`.
 
 ### Other
 
+- Releases are signed: the tag, the ZIP (`.asc`) and `SHA256SUMS`, with
+  the key in `packaging/RPM-GPG-KEY-pdf-word-finder`, which each release
+  carries too.
 - `scripts/construir.py` leaves everything in `build/`, and nothing in
   `dist/`: the program folder and the ZIP in `build/release/`
   (`build/release/pdf-word-finder-SYSTEM-VERSION.zip`), PyInstaller's work

@@ -1,4 +1,4 @@
-# pdf-word-finder 1.6: descripción
+# pdf-word-finder 1.7: descripción
 
 ## Análisis
 

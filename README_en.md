@@ -1,6 +1,6 @@
 # pdf-word-finder
 
-**Version 1.6** · © Nicolás Vaughan 2026 · License GNU GPL v3 or later
+**Version 1.7** · © Nicolás Vaughan 2026 · License GNU GPL v3 or later
 
 *Versión en español: [README.md](README.md).*
 
@@ -739,11 +739,12 @@ GitHub workflow. Each package is built on its own system with
 this:
 
 ```bash
-python scripts/subir_version.py 1.6        # the new version, everywhere
+python scripts/subir_version.py 1.7        # the new version, everywhere
 python scripts/subir_version.py --revisar
-git commit -am "Versión 1.6"
-git tag -a 1.6 -m "Versión 1.6"
-git push origin main 1.6
+git commit -am "Version 1.7"
+git tag --sign --local-user 81870643CA221AF90C30554EBE6832CD35994948 -m "Versión 1.7" 1.7
+git tag --verify 1.7
+git push origin main 1.7
 python scripts/construir.py                # on each system
 ```
 
@@ -769,25 +770,39 @@ Three things to keep in mind:
 
 ### Publish a release by hand
 
-There are two ways.
-
-On the web: "Releases" tab → "Draft a new release" → "Choose a tag" (you can
-create it right there) → drag the files from `build/release/` to the attachments
-area → "Publish release".
-
-On the console, with the official tool `gh`:
+Since 1.7 every version is signed with the key
+`packaging/RPM-GPG-KEY-pdf-word-finder`: the tag, each package (with its
+signature `.asc` next to it) and `SHA256SUMS`, the list of checksums of the
+packages. The signatures are made and checked outside `dist/`, in
+`build/release/`, and they are checked as someone who downloads would
+check them, with the published key and nothing else (a temporary
+`GNUPGHOME`):
 
 ```bash
-gh release create v1.6 \
-    build/release/pdf-word-finder-linux-1.5.zip \
-    build/release/pdf-word-finder-win-1.5.zip \
-    --title "pdf-word-finder 1.6" \
-    --notes "Versión 1.6."
+cd build/release
+gpg --local-user 81870643CA221AF90C30554EBE6832CD35994948 --armor --detach-sign pdf-word-finder-linux-1.7.zip
+sha256sum pdf-word-finder-linux-1.7.zip > SHA256SUMS
+gpg --local-user 81870643CA221AF90C30554EBE6832CD35994948 --armor --detach-sign SHA256SUMS
+
+export GNUPGHOME=$(mktemp -d)
+gpg --import ../../packaging/RPM-GPG-KEY-pdf-word-finder
+gpg --verify pdf-word-finder-linux-1.7.zip.asc pdf-word-finder-linux-1.7.zip
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS
 ```
 
-In both cases remember that the packages must be built on each operating
-system, so by hand you can only attach the one of the machine in front of
-you.
+Then it is published with `gh`, with the public key attached:
+
+```bash
+gh release create 1.7 \
+    pdf-word-finder-linux-1.7.zip pdf-word-finder-linux-1.7.zip.asc \
+    SHA256SUMS SHA256SUMS.asc ../../packaging/RPM-GPG-KEY-pdf-word-finder \
+    --title "pdf-word-finder 1.7" \
+    --notes-file notes.md
+```
+
+The packages must be built on each operating system, so by hand you can
+only attach the one of the machine in front of you.
 
 ### If Windows or macOS refuse to open it
 
@@ -1004,14 +1019,14 @@ If the person has Python, there are simpler ways than a 20 MB executable:
 
 ## 12. Version
 
-Version **1.6**. You can check the number from the program itself:
+Version **1.7**. You can check the number from the program itself:
 
 ```bash
 pdf-word-finder --version
 ```
 
 ```
-pdf-word-finder 1.6 — © Nicolás Vaughan 2026 — licencia GPL-3.0-or-later
+pdf-word-finder 1.7 — © Nicolás Vaughan 2026 — licencia GPL-3.0-or-later
 ```
 
 ### Changing the version number

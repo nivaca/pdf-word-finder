@@ -154,8 +154,8 @@ license and the documentation.
 The window of 1.6 still had the shape of the first version: one column of
 controls, a button to search, and the report in a box. Each change of
 option meant a new search, and nothing said what the PDF was like until the
-search was over. In December 2026 I rewrote it, as a subpackage,
-`src/pdf_word_finder/gui/`, of five modules.
+search was over. For version 1.7 (17 December 2026) I rewrote it, as a
+subpackage, `src/pdf_word_finder/gui/`, of five modules.
 
 The window now has two panes. On the left are the PDF, the terms and the
 search options; on the right, the report options over the results. These
